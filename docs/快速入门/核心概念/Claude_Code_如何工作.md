@@ -18,7 +18,7 @@ Claude Code 是一个在您的终端中运行的代理助手。虽然它在编�
 
 循环会根据您的要求进行调整。关于您代码库的问题可能只需要收集上下文。错误修复会循环通过所有三个阶段多次。重构可能涉及广泛的验证。Claude 根据从前一步学到的内容决定每一步需要什么，将数十个操作链接在一起并沿途进行纠正。
 
-您也是这个循环的一部分。您可以在任何时刻中断以引导 Claude 朝不同的方向发展、提供额外的上下文或要求它尝试不同的方法。Claude 自主工作但对您的输入保持响应。
+您也是这个循环的一部分。您可以在任何时刻中断以引导 Claude 朝不同的方向发展、提供额外的上下文或要求它尝试不同的方法。
 
 代理循环由两个组件驱动：[模型](#models)进行推理和[工具](#tools)采取行动。Claude Code 是围绕模型的层，提供工具并管理模型看到的上下文。这个周围层就是术语代理框架所指的。
 
@@ -88,11 +88,11 @@ Claude Code 在三个环境中运行，每个环境对代码执行位置有不�
 
 ### 界面
 
-您可以通过终端、[桌面应用](https://code.claude.com/docs/zh-CN/desktop.md)、[IDE 扩展](https://code.claude.com/docs/zh-CN/vs-code.md)、[claude.ai/code](https://claude.ai/code)、[远程控制](https://code.claude.com/docs/zh-CN/remote-control.md)、[Slack](https://code.claude.com/docs/zh-CN/slack.md) 和 [CI/CD 管道](https://code.claude.com/docs/zh-CN/github-actions.md)访问 Claude Code。界面决定了您如何看到和与 Claude 交互，但底层的代理循环是相同的。有关完整列表，请参阅[在任何地方使用 Claude Code](https://code.claude.com/docs/zh-CN/overview.md#use-claude-code-everywhere)。
+您可以通过终端、[桌面应用](https://code.claude.com/docs/zh-CN/desktop.md)、[IDE 扩展](https://code.claude.com/docs/zh-CN/vs-code.md)、[claude.ai/code](https://claude.ai/code)、[Remote Control](https://code.claude.com/docs/zh-CN/remote-control.md) 和 [CI/CD 管道](https://code.claude.com/docs/zh-CN/github-actions.md)访问 Claude Code。界面决定了您如何看到和与 Claude 交互，但底层的智能体循环是相同的。有关列表，请参阅[在任何地方使用 Claude Code](https://code.claude.com/docs/zh-CN/overview.md#use-claude-code-everywhere)。
 
 ## 使用会话
 
-Claude Code 在您工作时将您的对话保存在本地。每条消息、工具使用和结果都被写入 `~/.claude/projects/` 下的纯文本 JSONL 文件，这使得[回退](#undo-changes-with-checkpoints)、[恢复和分叉](#resume-or-fork-sessions)会话成为可能。在 Claude 进行代码更改之前，它还会对受影响的文件进行快照，以便您在需要时可以恢复。有关路径、保留和如何清除此数据，请参阅[`~/.claude` 中的应用数据](https://code.claude.com/docs/zh-CN/claude-directory#application-data)。
+Claude Code 在您工作时将您的对话保存在本地。每条消息、工具使用和结果都被写入 `~/.claude/projects/` 下的纯文本 JSONL 文件，这使得[回退](#undo-changes-with-checkpoints)、[恢复和分叉](#resume-or-fork-sessions)会话成为可能。Claude Code 还会对 Claude 编辑的文件进行快照。有关路径、保留和如何清除此数据，请参阅[`~/.claude` 中的应用数据](https://code.claude.com/docs/zh-CN/claude-directory#application-data)。
 
 **会话是独立的。** 每个新会话都以新的上下文窗口开始，没有来自以前会话的对话历史。Claude 可以使用[自动内存](https://code.claude.com/docs/zh-CN/memory.md#auto-memory)跨会话保持学习，您可以在 [CLAUDE.md](https://code.claude.com/docs/zh-CN/memory.md) 中添加您自己的持久说明。
 
@@ -131,7 +131,7 @@ Claude 的上下文窗口保存您的对话历史、文件内容、命令输出�
 
 #### 当上下文填满时
 
-Claude Code 在您接近限制时自动管理上下文。它会将对话压缩为摘要。摘要会保留您的请求和关键代码片段，但对话早期的详细说明可能会丢失。将持久规则放在 CLAUDE.md 中，而不是依赖对话历史。
+Claude Code 在您接近限制时自动管理上下文。它会将对话压缩为摘要。摘要会保留您的请求和关键代码片段，但对话早期的详细说明可能会丢失。将持久规则放在 CLAUDE.md 中。
 
 要控制在压缩期间保留的内容，请在 CLAUDE.md 中添加"Compact Instructions"部分或使用焦点运行 `/compact`（如 `/compact focus on the API changes`）。
 
@@ -155,7 +155,7 @@ Claude 有两个安全机制：checkpoints 让您撤销文件更改，权限控�
 
 ### 使用 checkpoints 撤销更改
 
-**文件编辑是可逆的。** 在 Claude 编辑文件之前，它会对当前内容进行快照。如果出现问题，按两次 `Esc` 以回退到之前的状态，或要求 Claude 撤销。
+Claude Code 会对 Claude 编辑的文件进行快照，以便您恢复这些文件。请参阅[检查点的限制](https://code.claude.com/docs/zh-CN/checkpointing.md#limitations)。如果出现问题，按两次 `Esc` 以回退到之前的状态，或要求 Claude 撤销。
 
 Checkpoints 独立于 git，在您恢复对话时仍然可用。它们仅涵盖文件更改，restore 会[跳过符号链接和硬链接文件](https://code.claude.com/docs/zh-CN/checkpointing.md#symlinked-and-hard-linked-paths-not-restored)。影响远程系统的操作（数据库、API、部署）无法进行 checkpointing。您可以通过权限模式和权限规则来控制这些操作。
 

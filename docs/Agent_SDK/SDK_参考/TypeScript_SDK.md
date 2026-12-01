@@ -113,7 +113,7 @@ function startup(params?: {
 
 #### 返回值
 
-返回一个 `Promise<`[`WarmQuery`](#warmquery)`>`，在子进程启动并完成初始化握手后解析。
+返回一个 `Promise<`[`WarmQuery`](#warmquery)`>`，在子进程启动并完成初始化握手后解析。如果该 promise 被拒绝，请检查错误中是否有一个无类型的 `startupFailureReason` 属性，其中保存一个 [`startup_failure_reason`](#startup_failure_reason) 值。`startupFailureReason` 需要 Agent SDK v0.3.312 或更高版本。
 
 对于 `SessionStart` 或 `Setup` hook 在握手完成之前发出的 [`hook_progress`](#sdkhookprogressmessage) 消息，您只会收到最新的一条，其中包含该 hook 截至当时的全部输出。`startup()` 会暂存该消息、该 hook 的 [`hook_started`](#sdkhookstartedmessage) 消息，以及子进程在握手完成之前发出的所有其他内容。当您对 `WarmQuery` 调用 `.query()` 并迭代结果时，这些暂存的消息才会传递给您。
 
@@ -631,7 +631,7 @@ const result = query({
 * [`API_TIMEOUT_MS`](https://code.claude.com/docs/zh-CN/env-vars)：每次请求尝试等待响应标头的时长（毫秒）。它不限制标头到达后流式响应持续的时间。默认值为 `600000`。适用于主循环和所有子代理。
 * `CLAUDE_CODE_MAX_RETRIES`：最大 API 重试次数。默认值为 `10`，上限为 `15`。每次重试都有各自的 `API_TIMEOUT_MS` 时间窗口。
 
-  对于需要挺过较长中断的无人值守运行，请设置 [`CLAUDE_CODE_RETRY_WATCHDOG=1`](https://code.claude.com/docs/zh-CN/errors#tune-retry-behavior)：它会无限期重试临时性容量错误，并且在 Claude Code v2.1.199 或更高版本上，会将其他临时性错误的默认重试次数提高到 `300`，并取消此变量的上限。
+  对于需要在较长中断期间持续等待的无人值守运行，请设置 [`CLAUDE_CODE_RETRY_WATCHDOG=1`](https://code.claude.com/docs/zh-CN/errors#tune-retry-behavior)，以便持续重试暂时性的容量错误。在 v2.1.199 或更高版本上设置 `CLAUDE_CODE_RETRY_WATCHDOG` 时，该上限不适用，并且其他暂时性错误的默认值为 `300`。
 * `CLAUDE_ASYNC_AGENT_STALL_TIMEOUT_MS`：子代理的停滞看门狗。当流看门狗开启时，默认值为 `CLAUDE_STREAM_IDLE_TIMEOUT_MS` 加 5 分钟，除非您调高该变量，否则合计为 `600000`。当流看门狗关闭时，默认值为 `600000`。在 v2.1.257 之前，默认值始终为 `600000`。
 
   每个流事件都会重置计时器。发生停滞时，Claude Code 会中止该子代理并向父级报告停滞。对于后台子代理，它还会将该任务标记为失败并附上任何部分结果。
@@ -1129,10 +1129,13 @@ type SDKControlReadFileResponse = {
   absPath: string;
   truncated?: boolean;
   encoding?: 'base64';
+  lossy?: boolean;
 };
 ```
 
 `contents` 保存文件文本；当您请求 `encoding: 'base64'` 时则保存 base64 数据，此时响应的 `encoding` 字段会被设置为 `'base64'`。`absPath` 是解析后的绝对路径。当文件长度超过 `maxBytes` 上限且内容在该限制处被截断时，会设置 `truncated`。
+
+当 `lossy` 为 `true` 时，表示读取的字节并非全部是有效的 UTF-8，因此请使用 `encoding: 'base64'` 重新读取该文件。`lossy` 需要 Claude Code v2.1.317 或更高版本。
 
 #### `readFile()` 可以读取的内容
 
@@ -1704,6 +1707,7 @@ type SDKMessage =
   | SDKModelRefusalNoFallbackMessage
   | SDKMirrorErrorMessage
   | SDKInformationalMessage
+  | SDKSessionWritesLostMessage
   | SDKConversationResetMessage;
 ```
 
@@ -1952,7 +1956,7 @@ type SDKResultMessage =
 * `first_content_frame_ms`：直到第一个 `content_block_start` 或 `content_block_delta` 流事件的时间（毫秒），计算思考块作为内容。仅在成功分支上存在，当 `is_error` 为 false 时。需要 Agent SDK v0.3.260 或更高版本。
 * `first_stream_post_ms`、`first_stream_post_ack_ms`、`first_stream_post_wall_ms`：上传轮的第一个流事件的时间。Claude Code 仅在它流式传输到 claude.ai 的会话中记录它们，例如[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)，`query()` 产生的结果不携带它们。需要 Agent SDK v0.3.260 或更高版本。
 * `usage`：仅主 Agent 循环。排除子代理和辅助模型调用，在流式输入会话中按轮计算。对于 token/成本核算，优先使用 `modelUsage`。
-* `modelUsage`：在此 `query()` 调用期间通过查询管道进行的每个模型调用的每模型总计，包括主循环、子代理和内部调用（如压缩和 Workflow Agent）。该管道外的辅助调用（如权限分类器和 token 计数请求）被排除。恢复会话的调用也计算[从会话早期调用恢复的每模型总计](https://code.claude.com/docs/zh-CN/agent-sdk/cost-tracking.md#accumulate-costs-across-multiple-calls)。在流式输入会话中，总计在轮中是累积的，因此读取最新结果而不是跨结果求和。请参阅[在流式输入模式中跟踪成本](https://code.claude.com/docs/zh-CN/agent-sdk/cost-tracking.md#track-costs-in-streaming-input-mode)了解重置，以及[在会话崩溃后恢复总计](https://code.claude.com/docs/zh-CN/agent-sdk/cost-tracking.md#recover-totals-after-a-session-crash)了解零化结果。
+* `modelUsage`：在此 `query()` 调用期间通过查询管道进行的每个模型调用的每模型总计，包括主循环、子代理和内部调用（如压缩和 Workflow Agent）。该管道外的辅助调用（如权限分类器和 token 计数请求）被排除。恢复会话的调用也计算[从会话早期调用恢复的每模型总计](https://code.claude.com/docs/zh-CN/agent-sdk/cost-tracking.md#accumulate-costs-across-multiple-calls)。在流式输入会话中，总计会跨轮次累积，因此读取最新结果而不是跨结果求和。请参阅[在流式输入模式中跟踪成本](https://code.claude.com/docs/zh-CN/agent-sdk/cost-tracking.md#track-costs-in-streaming-input-mode)了解重置，以及[在会话崩溃后恢复总计](https://code.claude.com/docs/zh-CN/agent-sdk/cost-tracking.md#recover-totals-after-a-session-crash)了解零化结果。
 * `total_cost_usd`：累积估计成本（美元），涵盖与 `modelUsage` 相同的调用并在相同点重置。恢复会话的调用也计算[从会话早期调用恢复的总计](https://code.claude.com/docs/zh-CN/agent-sdk/cost-tracking.md#accumulate-costs-across-multiple-calls)。这是一个估计值，不是账单声明。请参阅[跟踪成本和使用情况](https://code.claude.com/docs/zh-CN/agent-sdk/cost-tracking.md)了解准确性注意事项。
 * `queued_turn_count`：您发送的带有 `origin: { kind: "human" }` 的消息数，在 Claude Code 产生结果时仍在等待。请参阅 [`queued_turn_count`](#queued_turn_count) 了解 `0` 和缺失字段告诉您什么。
 * `result_index`：此结果在运行的传递顺序中的位置，从 0 开始计算，跨越进程写入的每个结果。在两个分支上存在。写入失败的结果仍然消耗其编号，因此序列中的间隙意味着结果丢失。需要 Agent SDK v0.3.268 或更高版本。
@@ -2057,7 +2061,7 @@ Claude Code 在两种帧上设置该字段：
 
 Claude Code 拒绝启动的原因，以便您的应用提供修复方法而不是重试。Claude Code 在因已知启动失败而退出之前写入的 `error_during_execution` 结果上设置该字段。该结果携带归零的汇总，其 `errors` 数组携带失败消息。在其他所有结果上该字段都不存在。需要 Agent SDK v0.3.274 或更高版本。
 
-在 [`env`](#options) 中设置 `CLAUDE_CODE_STARTUP_FAILURE_RESULTS` 为 `1` 以接收每个 `SDKStartupFailureReason` 值的此结果。没有该变量，Claude Code 仅为这些失败写入结果，其余的以 stderr 输出、非零退出和无结果消息结束：
+在 [`env`](#options) 选项中将 `CLAUDE_CODE_STARTUP_FAILURE_RESULTS` 设置为 `1`，即可针对每个 `SDKStartupFailureReason` 值收到此结果。未设置该变量时，请检查 stderr 和退出码以判断启动失败。在以下等情况下，您仍会收到该结果：
 
 * Claude Code 停止的恢复，因为它[无法将会话返回到其 worktree](https://code.claude.com/docs/zh-CN/worktrees.md#the-session-resumes-outside-its-worktree)，带有 `worktree_unverified` 或 `worktree_resume_refused`。该部分说明哪个错误携带哪个值。
 * 拒绝后台会话持有的对话的 [`continue`](#options)，带有 `session_held_by_background`。对于这样的对话的拒绝 [`resume`](#options)，Claude Code 仅在设置了变量时写入结果。
@@ -2085,10 +2089,12 @@ type SDKStartupFailureReason =
   | "worktree_unverified"
   | "cli_version_too_old"
   | "bypass_root"
+  | "initialize_not_first"
   | "org_config_required_unavailable"
   | "org_config_refused"
   | "sandbox_required_unavailable"
-  | "config_file_invalid";
+  | "config_file_invalid"
+  | "sideload_flags_disabled";
 ```
 
 每个值命名一个拒绝：
@@ -2112,10 +2118,12 @@ type SDKStartupFailureReason =
 | `worktree_unverified` | 会话的 worktree 现在无法验证，重试可能成功 |
 | `cli_version_too_old` | 此 Claude Code 版本低于 Anthropic 需要的最低版本 |
 | `bypass_root` | 在以 root 身份运行时请求了绕过权限模式 |
+| `initialize_not_first` | Claude Code stdin 上的第一行不是预期的 [`initialize`](#sdkcontrolinitializeresponse) 控制请求。在启动 Claude Code 的包装脚本中，请原样传递 stdin。需要 Claude Code v2.1.317 或更高版本 |
 | `org_config_required_unavailable` | 会话在启动前需要组织的策略和托管设置，但无法加载它们，例如由于网络故障或 Anthropic 服务器错误。需要 Agent SDK v0.3.293 或更高版本 |
 | `org_config_refused` | Anthropic 拒绝为此次登录提供组织的策略和托管设置，例如因为登录已过期或被吊销，或组织不允许此账户使用 Claude Code。需要 Agent SDK v0.3.293 或更高版本 |
 | `sandbox_required_unavailable` | [`failIfUnavailable`](#sandboxsettings) 已开启且沙箱无法启动。`errors` 中的文本以 `Set sandbox.failIfUnavailable=false to allow unsandboxed execution.` 结尾。需要 Agent SDK v0.3.314 或更高版本 |
 | `config_file_invalid` | `~/.claude.json` 不是有效的 JSON。Claude Code 不会更改该文件，因此在有人修复它之前，重试会以同样的方式失败。`errors` 会指出该文件并说明如何恢复或修复它。请参阅 [\~/.claude.json 中的配置错误](https://code.claude.com/docs/zh-CN/errors.md#configuration-error-in-claude-json)。需要 TypeScript Agent SDK v0.3.318 或更高版本以及 Claude Code v2.1.318 或更高版本 |
+| `sideload_flags_disabled` | 某个标志或启动选项违反了托管的 [`disableSideloadFlags`](https://code.claude.com/docs/zh-CN/settings-reference#disablesideloadflags)。需要 TypeScript Agent SDK v0.3.331 或更高版本以及 Claude Code v2.1.331 或更高版本 |
 
 ### `SDKSystemMessage`
 
@@ -2171,6 +2179,7 @@ type SDKSystemMessage = {
 | - | - |
 | `interrupt_receipt_v1` | [`interrupt()`](#query-object) 使用 [`SDKControlInterruptResponse`](#sdkcontrolinterruptresponse) 收据解析，列出中断到达时待处理的消息 |
 | `interrupt_cancel_queued_v1` | `interrupt` 控制请求尊重 `cancel_queued: true`，取消收据在 `still_queued` 下列出的消息，并改为在 `cancelled` 下列出它们。请参阅 [`SDKControlInterruptResponse`](#sdkcontrolinterruptresponse)。需要 Claude Code v2.1.219 或更高版本 |
+| `ask_user_question_unanswered_v1` | 您的应用可以用 `unanswered` 标记被跳过的 [`AskUserQuestion`](#askuserquestion) 问题。Claude Code 在 v2.1.312 或更高版本中声明此能力 |
 | `sdk_mcp_manifests` | `initialize` 控制请求接受 `sdkMcpServerManifests`，即从您的进程内 [SDK MCP 服务器](https://code.claude.com/docs/zh-CN/agent-sdk/custom-tools.md)捕获的 MCP 握手结果。Claude Code 在 v2.1.286 或更高版本中公布此能力 |
 | `sdk_mcp_tools_list_changed` | 来自 [SDK MCP 服务器](https://code.claude.com/docs/zh-CN/agent-sdk/custom-tools.md)的 `tools/list_changed` 通知会使 Claude Code 重新列出该服务器的工具，因此服务器在会话中途添加的工具能够到达 Claude。Claude Code 在 v2.1.286 或更高版本中公布此能力 |
 
@@ -2259,6 +2268,22 @@ type SDKWorkerShuttingDownMessage = {
   type: "system";
   subtype: "worker_shutting_down";
   reason: string;
+  uuid: UUID;
+  session_id: string;
+};
+```
+
+### `SDKSessionWritesLostMessage`
+
+由于磁盘或磁盘配额已满，Claude Code 无法保存对 `~/.claude.json` 或部分会话记录的更改。请检查 `lost` 以了解哪些内容未被保存。值 `global_config` 表示 `~/.claude.json`。请在下次运行前[释放空间](https://code.claude.com/docs/zh-CN/errors.md#could-not-save-because-the-disk-is-full)。需要 Claude Code v2.1.317 或更高版本。
+
+```typescript theme={null}
+type SDKSessionWritesLostMessage = {
+  type: "system";
+  subtype: "session_writes_lost";
+  error_code: "ENOSPC" | "EDQUOT";
+  lost: ("transcript" | "global_config")[];
+  transcript_session_ids?: string[]; // the sessions whose transcripts lost lines
   uuid: UUID;
   session_id: string;
 };
@@ -3404,6 +3429,21 @@ type AskUserQuestionInput = {
 
 在执行期间向用户提出澄清问题。请参阅[处理批准和用户输入](https://code.claude.com/docs/zh-CN/agent-sdk/user-input.md#handle-clarifying-questions)了解使用详情。
 
+当用户跳过某个问题时，请在 `answers` 中描述该跳过。要在 [`tool_use_result`](#sdkusermessage) 中区分跳过与回答，还需在 `updatedInput.annotations` 中该问题的条目上设置 [`unanswered`](#askuserquestion-2)。仅当 [`SDKSystemMessage.capabilities`](#sdksystemmessage) 列出 `ask_user_question_unanswered_v1` 时才设置 `unanswered`。
+
+以下 `canUseTool` 返回值设置了 `answers` 和 `unanswered`：
+
+```typescript theme={null}
+return {
+  behavior: "allow",
+  updatedInput: {
+    questions: input.questions,
+    answers: { "Which database should I use?": "The user skipped this question" },
+    annotations: { "Which database should I use?": { unanswered: "skipped" } }
+  }
+};
+```
+
 ### Bash
 
 **工具名称：** `Bash`
@@ -3929,7 +3969,7 @@ type ReportFindingsInput = {
 * `summary`：缺陷的单句陈述。`failure_scenario` 描述导致错误输出或崩溃的具体输入和状态。
 * `short_summary`：可选的最多 60 个字符的压缩标签，用于紧凑显示。需要 Claude Code v2.1.212 或更高版本。
 * `category`：可选的发现类型的短 kebab-case slug，例如 `correctness` 或 `test-coverage`。需要 Claude Code v2.1.199 或更高版本。
-* `verdict`：在验证通过运行时设置；在仅内联审查中不存在。
+* `verdict`：在运行过验证步骤时设置；在仅内联审查中不存在。
 * `outcome`：仅在应用修复后重新报告时设置。
 
 ### Artifact
@@ -4199,12 +4239,14 @@ type AskUserQuestionOutput = {
   }>;
   answers: Record<string, string>;
   response?: string;
-  annotations?: Record<string, { preview?: string; notes?: string }>;
+  annotations?: Record<string, { preview?: string; notes?: string; unanswered?: "skipped" | "replied_in_chat" | "dismissed" }>;
   afkTimeoutMs?: number;
 };
 ```
 
 返回提出的问题和用户的答案。当用户输入自由形式的回复而不是回答结构化问题时，`response` 被设置；当存在时，Claude 会收到"用户回复：…"而不是每个问题的答案列表。
+
+当您的应用设置 `unanswered` 时，如果用户跳过了该问题，请使用 `skipped`；如果用户改为发送了聊天消息，请使用 `replied_in_chat`；如果用户关闭了该问题，请使用 `dismissed`。
 
 ### Bash
 
@@ -4368,18 +4410,32 @@ type FileReadOutput =
         mediaType: "image/jpeg" | "image/png" | "image/gif" | "image/webp";
         error?: string;
       }[];
-    }
-  | {
-      type: "file_unchanged";
-      file: {
-        filePath: string;
-      };
-      /** Set when the dedup matched a startup-seeded entry (CLAUDE.md / nested memory) rather than a prior Read tool_result. */
-      source?: "seeded";
     };
 ```
 
 返回适合文件类型的格式的文件内容。在 `type` 字段上进行区分。
+
+Agent SDK v0.3.317 从 `FileReadOutput` 中移除了 `"file_unchanged"`，因此检查该值的代码将无法编译。请根据生成 Read 结果的 [Claude Code 版本](#installation)选择相应的修复方式：
+
+* **仅 v2.1.317 或更高版本**：删除该检查。
+* **早期版本（包括已保存的结果）**：声明已移除的类型，并对 Read 调用的 [`tool_use_result`](#sdkusermessage) 进行类型转换。
+
+对于早期版本，将携带 Read 结果的用户消息传给此函数，然后检查其返回值的 `type`：
+
+```typescript theme={null}
+import type { SDKUserMessage } from "@anthropic-ai/claude-agent-sdk";
+import type { FileReadOutput } from "@anthropic-ai/claude-agent-sdk/sdk-tools";
+
+type FileUnchanged = {
+  type: "file_unchanged";
+  file: { filePath: string };
+  source?: "seeded";
+};
+
+function readResult(message: SDKUserMessage) {
+  return message.tool_use_result as FileReadOutput | FileUnchanged;
+}
+```
 
 ### Write
 
@@ -5360,6 +5416,8 @@ type ModelUsage = {
   thinkingTokens?: number;
   cacheReadInputTokens: number;
   cacheCreationInputTokens: number;
+  cacheCreationEphemeral5mInputTokens?: number;
+  cacheCreationEphemeral1hInputTokens?: number;
   webSearchRequests: number;
   costUSD: number;
   contextWindow: number;
@@ -5377,6 +5435,10 @@ type ModelUsage = {
 `provider` 指明提供该模型的 API 后端，例如 `firstParty`、`bedrock`、`vertex`、`foundry`、`anthropicAws`、`mantle` 或 `gateway`。
 
 `costBasis` 指明为该模型最近一次请求定价所使用的价格表：`list` 表示标价，`managed` 表示 [`modelPricing`](https://code.claude.com/docs/zh-CN/settings-reference#modelpricing) 表，`unknown` 表示两者都未匹配该模型 ID。该字段需要 Claude Code v2.1.246 或更高版本。
+
+#### 缓存写入 token 字段
+
+`cacheCreationEphemeral5mInputTokens` 和 `cacheCreationEphemeral1hInputTokens` 分别统计生命周期为 5 分钟和 1 小时的缓存写入 token。要获取缓存写入总数，请使用 `cacheCreationInputTokens`，它已包含 5 分钟和 1 小时的计数，并且可能超过两者之和。5 分钟和 1 小时字段需要 Agent SDK v0.3.311 或更高版本。
 
 ### `ConfigScope`
 

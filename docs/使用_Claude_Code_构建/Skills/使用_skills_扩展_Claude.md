@@ -213,7 +213,7 @@ Claude Code 在启动时使用 `--add-dir` 传递的目录中监视 `.claude/ski
 | 相同名称在 | 运行哪一个 |
 | :- | :- |
 | Enterprise、personal 和 project 中的两个 | Enterprise 优先于 personal，personal 优先于 project。在 `~/.claude/skills/` 和项目的 `.claude/skills/` 中都有 `deploy` 时，`/deploy` 运行 personal 的 |
-| 这些位置中的任何一个和名称不是 `ship`、`ship-local` 或 `steward` 的 [随附 skill](#bundled-skills) | 您的 skill 替换随附命令，但不替换其别名。项目 `code-review` skill 替换 `/code-review`，随附别名 `/review` 不会运行您的 skill |
+| 这些位置中的任何一个和 [随附 skill](#bundled-skills) | 您的 skill，除非 Claude Code 保留了该名称。项目 `doctor` skill 替换 `/doctor`，别名 `/checkup` 仍然运行随附 skill。要在本地终端会话中确认您的 skill 已加载，请在 `/skills` 中查找它，该列表不包含随附 skill |
 | 这些位置中的任何一个和 [内置命令](https://code.claude.com/docs/zh-CN/commands.md) | 在本地终端会话中，您的 skill 替换内置命令，但不替换其别名。项目 `usage` skill 替换 `/usage`，内置别名 `/cost` 仍然运行内置命令 |
 | Skill 和 `.claude/commands/` 中的文件 | Skill |
 | 您的名为 `ship`、`ship-local` 或 `steward` 的 skill 或命令 | 在 `/ship` 可用的情况下，运行随附的 `/ship` 或 `/steward`。Claude Code [不会加载您的](https://code.claude.com/docs/zh-CN/ship-command-troubleshooting.md#a-custom-%2Fship-or-%2Fsteward-command-stopped-loading) |
@@ -253,12 +253,12 @@ Claude Code 从您的账户下载同步 skill，而不是读取您在会话运�
 
 同步永远不会延迟启动，因为 Claude 仅在调用 skill 时等待其下载。因此，短 [非交互式](https://code.claude.com/docs/zh-CN/headless.md) 运行可能在新添加的 skill 下载之前完成，在这种情况下，稍后的会话会下载它。要使非交互式运行下载您的 skill 并在回答提示词之前等待列表，请将 [`CLAUDE_CODE_SYNC_SKILLS`](https://code.claude.com/docs/zh-CN/env-vars#variables) 设置为 `1`。在 v2.1.273 之前，终端会话仅在设置了此变量的 `-p` 运行中下载它们。
 
-Claude Code 仅在使用您的 claude.ai 账户登录的会话中同步，并 [从 Anthropic 获取功能标志](https://code.claude.com/docs/zh-CN/env-vars.md#features-that-need-feature-flag-fetching)。它不在这些会话中同步：
+在不设置 [`CLAUDE_CODE_SYNC_SKILLS`](https://code.claude.com/docs/zh-CN/env-vars#variables) 的情况下，终端会话要进行同步，必须 [获取功能标志](https://code.claude.com/docs/zh-CN/env-vars.md#features-that-need-feature-flag-fetching) 并通过 claude.ai `/login` 登录。当 [profile 或联合凭据](https://code.claude.com/docs/zh-CN/authentication.md#anthropic-profiles-and-federation-credentials) 的优先级高于您的登录，或者您设置了 `ANTHROPIC_AUTH_TOKEN`、`CLAUDE_CODE_OAUTH_TOKEN` 或 `apiKeyHelper` 时，该自动同步处于关闭状态。无论是否设置 `CLAUDE_CODE_SYNC_SKILLS`，以下终端会话都不会同步：
 
-* 不使用由 `/login` 存储的登录的会话，例如使用 API 密钥进行身份验证的会话，或 `ANTHROPIC_AUTH_TOKEN`、`CLAUDE_CODE_OAUTH_TOKEN` 或 `apiKeyHelper` 脚本提供凭证的会话
-* 不获取功能标志的会话，例如 Amazon Bedrock 上的会话或您设置 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 的会话
+* 仅有 `CLAUDE_CODE_OAUTH_TOKEN` 而 `~/.claude.json` 中没有账户的会话，或没有 claude.ai 凭据的会话，例如仅有 API 密钥的会话
+* [Claude apps gateway](https://code.claude.com/docs/zh-CN/claude-apps-gateway) 会话、使用 [第三方提供商](https://code.claude.com/docs/zh-CN/third-party-integrations.md)（例如 Amazon Bedrock）的会话，或您设置了 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 的会话
 * [bare mode](https://code.claude.com/docs/zh-CN/headless.md#start-faster-with-bare-mode) 中的会话或您使用 `--safe-mode` 启动的会话
-* 您的组织的托管设置 [将 skills 锁定到插件源](https://code.claude.com/docs/zh-CN/settings-reference.md#strictpluginonlycustomization-skills) 的会话，或您使用 [`--setting-sources`](https://code.claude.com/docs/zh-CN/cli-reference#cli-flags) 列表启动的会话，该列表省略了 `user`
+* 托管设置 [将 skill 锁定到插件源](https://code.claude.com/docs/zh-CN/settings-reference.md#strictpluginonlycustomization-skills) 的会话，或您使用省略了 `user` 的 [`--setting-sources`](https://code.claude.com/docs/zh-CN/cli-reference#cli-flags) 列表启动的会话
 
 如果您在会话期间使用 `/login` 登录，请重新启动 Claude Code 以开始同步。
 
@@ -319,6 +319,19 @@ Claude Code 对同步 skill 的正文的处理取决于会话运行的位置：
 * 在云会话中，正文保持本地 skill 具有的行为，因为会话在隔离容器中运行。
 * 在您桌面上的 Cowork 会话中，正文保持本地 skill 具有的行为，除了 Claude Code 将每个 `!` 命令行替换为 [`disableSkillShellExecution` 占位符](#inject-dynamic-context)，就像它对您在那里提供的每个 skill 所做的那样。
 * 在终端或 VS Code 会话中，Claude Code 不运行 [`!` 命令](#inject-dynamic-context)，不附加 `@` 引用所指的文件，也不替换 `${CLAUDE_PROJECT_DIR}` 和 `${CLAUDE_SESSION_ID}` 占位符。`@` 引用和这两个占位符都作为文字文本到达 Claude。`!` 命令行也作为文字文本到达 Claude，或在该设置打开时作为 `disableSkillShellExecution` 占位符到达。此处理需要 Claude Code v2.1.228 或更高版本。
+
+### 来自 MCP 服务器的 skill
+
+[MCP 服务器可以提供 skill](https://code.claude.com/docs/zh-CN/mcp.md#use-skills-from-mcp-servers)。使用它们需要 Claude Code v2.1.331 或更高版本。Claude 将 skill 的支持文件作为 [MCP 资源](https://code.claude.com/docs/zh-CN/mcp.md#use-mcp-resources) 从服务器读取。有关提示词和规则，请参阅 [MCP skill 的批准](https://code.claude.com/docs/zh-CN/mcp.md#approvals-for-mcp-skills)。
+
+#### 不适用的 skill 功能
+
+由于内容由服务器提供，您无法在 MCP skill 中使用 [本地 skill](#where-skills-live) 的以下功能：
+
+* **Frontmatter 字段**：Claude Code 忽略 `allowed-tools`、`disallowed-tools`、`hooks`、`model`、`effort`、`context`、`agent`、`background`、`shell`、`paths` 和 `metadata`
+* **[`!` 命令](#inject-dynamic-context)**：它们不会运行
+* **`@` 引用**：文件不会被附加
+* **`${CLAUDE_PROJECT_DIR}` 和 `${CLAUDE_SESSION_ID}`**：它们不会被替换
 
 ### 在会话期间编辑 skill
 
@@ -412,8 +425,8 @@ Your skill instructions here...
 | `user-invocable` | 否 | 当只有 Claude 应调用该 skill 时设置为 `false`：Claude Code 会将其从 `/` 菜单中隐藏，并且在您输入 `/name` 时不会运行它。适用于用户不应直接调用的背景知识。默认值：`true`。 |
 | `allowed-tools` | 否 | 在调用此 skill 的轮次中，Claude 无需请求权限即可使用的工具。当您发送下一条消息时，该授予即被清除。接受以空格或逗号分隔的字符串，或 YAML 列表。请参阅[为 skill 预先批准工具](#pre-approve-tools-for-a-skill)。 |
 | `disallowed-tools` | 否 | 在此 skill 处于活动状态时，从 Claude 可用工具池中移除的工具。适用于永远不应调用某些工具的自主 skill，例如对后台循环禁用 `AskUserQuestion`。接受以空格或逗号分隔的字符串，或 YAML 列表。当您发送下一条消息时，该限制即被清除。与拒绝规则一样，只要还有其他工具存在，该字段就无法移除 [`EndConversation`](https://code.claude.com/docs/zh-CN/tools-reference#endconversation-tool-behavior)。 |
-| `model` | 否 | 此 skill 处于活动状态时使用的模型。该覆盖适用于当前轮次的剩余部分，且不会保存到设置中。当您发送下一个提示词时，会话模型即恢复。接受与 [`/model`](https://code.claude.com/docs/zh-CN/model-config) 相同的值，或使用 `inherit` 保留当前活动的模型。被组织的 [`availableModels`](https://code.claude.com/docs/zh-CN/model-config#restrict-model-selection) 允许列表排除的值不会被使用，会话将保留其当前模型。在[自动模式](https://code.claude.com/docs/zh-CN/permission-modes.md#eliminate-prompts-with-auto-mode)下，以及在[分类器审查命令时的计划模式](https://code.claude.com/docs/zh-CN/permission-modes.md#analyze-before-you-edit-with-plan-mode)下，自动模式不支持的模型同样不会被使用，会话将保留其当前模型。使用 `context: fork` 时，该值改为设置[分叉子代理的模型](#run-skills-in-a-subagent)，被排除的值遵循[与子代理模型覆盖相同的规则](https://code.claude.com/docs/zh-CN/model-config.md#restrict-model-selection)。 |
-| `effort` | 否 | 当前轮次剩余部分的 [effort 级别](https://code.claude.com/docs/zh-CN/model-config.md#adjust-effort-level)。覆盖会话的 effort 级别，但不会覆盖 [`CLAUDE_CODE_EFFORT_LEVEL`](https://code.claude.com/docs/zh-CN/env-vars#variables) 环境变量。使用 `context: fork` 时，该值改为设置分叉子代理的 effort 级别。省略该字段时，级别由 [effort 解析顺序](https://code.claude.com/docs/zh-CN/model-config.md#adjust-effort-level)决定。对于使用其他模型的分叉，请参阅[子代理和队友的 effort 级别](https://code.claude.com/docs/zh-CN/model-config.md#effort-level-of-subagents-and-teammates)。选项：`low`、`medium`、`high`、`xhigh`、`max`；可用级别取决于模型。 |
+| `model` | 否 | 当您[使用 `/name` 运行此 skill](#where-you-write-the-skills-name) 时，该轮次使用的模型。接受 [`/model`](https://code.claude.com/docs/zh-CN/model-config) 的值，或使用 `inherit` 表示当前活动的模型。当由 Claude 运行该 skill 时，会话保留其模型。在计划模式、[自动模式](https://code.claude.com/docs/zh-CN/permission-modes.md#eliminate-prompts-with-auto-mode)下或[模型限制](https://code.claude.com/docs/zh-CN/model-config.md#restrict-model-selection)之下，也可能出现同样的情况。使用 `context: fork` 时，该值为分叉子代理的[单次调用模型](https://code.claude.com/docs/zh-CN/sub-agents.md#choose-a-model)。 |
+| `effort` | 否 | 当前轮次剩余部分的 [effort 级别](https://code.claude.com/docs/zh-CN/model-config.md#adjust-effort-level)。覆盖会话的 effort 级别，但不会覆盖 [`CLAUDE_CODE_EFFORT_LEVEL`](https://code.claude.com/docs/zh-CN/env-vars#variables) 环境变量。使用 `context: fork` 时，该值改为设置分叉子代理的 effort 级别。对于使用其他模型的分叉，请参阅[子代理和队友的 effort 级别](https://code.claude.com/docs/zh-CN/model-config.md#effort-level-of-subagents-and-teammates)。选项：`low`、`medium`、`high`、`xhigh`、`max`；可用级别取决于模型。 |
 | `context` | 否 | 设置为 `fork` 可在分叉的子代理上下文中运行。请参阅[在子代理中运行 skill](#run-skills-in-a-subagent)。 |
 | `agent` | 否 | 设置 `context: fork` 时使用的子代理类型。 |
 | `background` | 否 | 仅在使用 `context: fork` 时适用。设置为 `false` 可在调用该 skill 的轮次中等待分叉子代理的结果，而不是[在后台运行它](#run-skills-in-a-subagent)。默认值：`true`。 |
@@ -478,7 +491,7 @@ Unexpected key(s) in SKILL.md frontmatter: argument-hint. Allowed properties are
 
 当 Claude Code 拒绝自定义命令或 skill 的目录名或文件名时，该命令或 skill 不会加载。请重命名该文件夹或文件以移除这些字符。如果这些字符仅出现在插件 skill 文件夹的名称或其 frontmatter `name` 中，skill 仍会加载：
 
-* **插件 `skills/` 目录或其清单的 [`skills` 路径](https://code.claude.com/docs/zh-CN/plugins/components#skills)中的文件夹**：无需重命名该文件夹。这些字符在 skill 的命令名称中会变为连字符，因此输入命令时请使用连字符。
+* **插件 `skills/` 目录或其清单的 [`skills` 路径](https://code.claude.com/docs/zh-CN/plugins/components#skills)中的文件夹**：这些字符在 skill 的命令名称中会变为连字符，因此输入命令时请使用连字符。
 * **Frontmatter `name`**：`/` 菜单不会显示该 `name` 值，输入它也无法调用该 skill。请编辑 `name:` 行以移除这些字符。
 
 要找出 Claude Code 拒绝了哪个名称，请在 shell 中使用 [`claude --debug`](https://code.claude.com/docs/zh-CN/cli-reference#cli-flags) 启动它，并在[调试日志](https://code.claude.com/docs/zh-CN/debug-your-config.md)中搜索 `[names]`。在交互式会话中，[启动通知](https://code.claude.com/docs/zh-CN/errors.md#skill-or-command-name-refused)也会告知您有名称被拒绝。重命名或编辑 `name:` 行后，请重新启动会话，除非该文件位于 Claude Code [监视更改](#live-change-detection)的目录中。
@@ -506,10 +519,10 @@ Claude Code 会在两个位置替换 `${CLAUDE_SKILL_DIR}` 和 `${CLAUDE_PROJECT
 ---
 name: render-chart
 description: Render a chart from a CSV file
-allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/render.sh *)
+allowed-tools: Bash("${CLAUDE_SKILL_DIR}/scripts/render.sh" *)
 ---
 
-Run `${CLAUDE_SKILL_DIR}/scripts/render.sh <csv-file>` to render the chart.
+Run `"${CLAUDE_SKILL_DIR}/scripts/render.sh" <csv-file>` to render the chart.
 ```
 
 如果此 skill 安装在 `~/.claude/skills/render-chart/`，则两处 `${CLAUDE_SKILL_DIR}` 都会展开为该目录。这样，`allowed-tools` 规则就会与 skill 正文指示 Claude 运行的命令完全匹配，因此脚本运行时无需提示。
@@ -675,9 +688,14 @@ Fix GitHub issue $ARGUMENTS following our coding standards.
 5. Create a commit
 ```
 
-当您运行 `/fix-issue 123` 时，Claude 会收到 "Fix GitHub issue 123 following our coding standards..."
+当您运行 `/fix-issue 123` 时，Claude 会收到 `Fix GitHub issue 123 following our coding standards...`
 
-如果您在调用 skill 时传递了参数，但 skill 内容中没有占位符接收参数，Claude Code 会将 `ARGUMENTS: <your input>` 附加到 skill 内容的末尾，以便 Claude 仍能看到您输入的内容。占位符是指 `$ARGUMENTS`、索引形式（例如 `$1`）或命名参数。在其位置上没有参数的索引占位符会保留为字面文本，不算作接收了参数。命名占位符即使在其位置上没有参数也算作接收了参数，因为它会展开为空字符串。
+如果您在调用 skill 时传递了参数，但 skill 内容中没有占位符接收参数，Claude Code 会将 `ARGUMENTS: <your input>` 附加到 skill 内容的末尾，以便 Claude 仍能看到您输入的内容。占位符是指 `$ARGUMENTS`、索引形式（例如 `$1`）或命名参数。
+
+当其位置上没有参数时，只有命名占位符才算作接收了参数：
+
+* **索引占位符，例如 `$1`**：保留为字面文本
+* **命名占位符，例如 `$issue`**：展开为空字符串
 
 要按位置访问单个参数，请使用 `$ARGUMENTS[N]` 或更简短的 `$N`：
 
@@ -803,6 +821,8 @@ PowerShell 工具对它运行的命令应用相同的超时、后台化和输出
 
 在自动模式中，原本需要你批准的命令不会中止调用。技能加载时带有指令，告诉 Claude 首先运行该命令，然后 Claude 自己的调用通过[自动模式的常规检查](https://code.claude.com/docs/zh-CN/permission-modes.md#how-the-classifier-evaluates-actions)。调用仍然会在[分叉技能](#run-skills-in-a-subagent)中中止，该技能设置 `agent`，以及在 Claude 没有[运行注入命令的 shell 工具](#how-injected-commands-run)的会话中。
 
+`PreToolUse` hook 不会为 skill 加载时运行的注入命令触发。要记录或阻止通过权限检查的注入命令，请使用 [`PreSkillShellCommand` hook](https://code.claude.com/docs/zh-CN/hooks#preskillshellcommand)。
+
 ### 在子代理中运行技能
 
 当你希望技能在隔离中运行时，将 `context: fork` 添加到你的 frontmatter。Claude Code 启动 `agent` 字段中设置的类型的新子代理，并将技能内容作为其提示提供给它。子代理看不到你的对话历史，因此技能的说明必须独立存在。
@@ -871,9 +891,11 @@ Research $ARGUMENTS thoroughly:
 
 ### 限制 Claude 的技能访问
 
-默认情况下，Claude 可以调用任何未设置 `disable-model-invocation: true` 的 skill。定义了 [`allowed-tools`](#pre-approve-tools-for-a-skill) 的 skill 会在调用该 skill 的轮次中授予 Claude 使用这些工具的权限，无需逐次批准；当您发送下一条消息时，该授予即被清除。您的[权限设置](https://code.claude.com/docs/zh-CN/permissions.md)仍然管理所有其他工具的基线批准行为。一些内置命令也可以通过 Skill 工具使用，包括 `/init` 和 `/security-review`。其他内置命令（例如 `/compact`）则不可用。
+默认情况下，Claude 可以调用任何未设置 `disable-model-invocation: true` 的 skill。定义了 [`allowed-tools`](#pre-approve-tools-for-a-skill) 的 skill 会在调用该 skill 的轮次中授予 Claude 使用这些工具的权限，无需逐次批准；当您发送下一条消息时，该授予即被清除。您的[权限设置](https://code.claude.com/docs/zh-CN/permissions.md)仍然管理所有其他工具的基线批准行为。对于[来自 MCP 服务器的 skill](#skills-from-mcp-servers)，Claude 不会获得任何 `allowed-tools` 授予。
 
-控制 Claude 可以调用哪些技能的三种方法：
+一些内置命令也可以通过 Skill 工具使用，包括 `/init` 和 `/security-review`。其他内置命令（例如 `/compact`）则不可用。
+
+您可以通过以下方式控制 Claude 调用哪些 skill：
 
 **通过在 `/permissions` 中拒绝 Skill 工具来禁用所有技能**：
 
@@ -912,6 +934,8 @@ Claude Code 仅针对技能自己的名称和 Claude 调用中的名称匹配 `a
 * `Skill(anthropic-skills:pdf)` 批准同步的 `pdf` 技能
 * `Skill(anthropic-skills *)` 批准每个同步的技能
 * `Skill(anthropic *)` 不涵盖 `anthropic-skills:pdf`，因为命名空间外的前缀不匹配其中的名称
+
+对于[来自 MCP 服务器的 skill](#skills-from-mcp-servers)，请改为[为其服务器设置规则](https://code.claude.com/docs/zh-CN/mcp.md#block-a-servers-skills-or-ask-first)。您无法通过针对该 skill 名称的 `allow` 规则跳过其提示。
 
 **通过向其 frontmatter 添加 `disable-model-invocation: true` 来隐藏单个技能**。这将技能从 Claude 的上下文中完全删除。
 
@@ -1006,197 +1030,6 @@ Skills 可以根据你的受众在不同的范围内分发：
 * **项目 skills**：将 `.claude/skills/` 提交到版本控制
 * **Plugins**：在你的 [plugin](https://code.claude.com/docs/zh-CN/plugins/overview.md) 中创建 `skills/` 目录
 * **托管**：通过 [托管设置](https://code.claude.com/docs/zh-CN/managed-settings.md) 在整个组织范围内部署
-
-### 生成可视化输出
-
-Skills 可以捆绑并运行任何语言的脚本，为 Claude 提供超越单个提示符可能实现的功能。一种模式是生成可视化输出：在浏览器中打开的交互式 HTML 文件，用于探索数据、调试或创建报告。
-
-此示例创建一个代码库浏览器：一个交互式树形视图，你可以在其中展开和折叠目录、一目了然地查看文件大小，并通过颜色识别文件类型。
-
-创建 Skill 目录：
-
-```bash theme={null}
-mkdir -p ~/.claude/skills/codebase-visualizer/scripts
-```
-
-将其保存到 `~/.claude/skills/codebase-visualizer/SKILL.md`。描述告诉 Claude 何时激活此 Skill，说明告诉 Claude 运行捆绑的脚本。脚本路径使用 [`${CLAUDE_SKILL_DIR}`](#available-string-substitutions)，因此无论 skill 是在个人、项目还是 plugin 级别安装，它都能正确解析：
-
-````yaml theme={null}
----
-name: codebase-visualizer
-description: Generate an interactive collapsible tree visualization of your codebase. Use when exploring a new repo, understanding project structure, or identifying large files.
-allowed-tools: Bash(python3 *)
----
-
-# Codebase Visualizer
-
-Generate an interactive HTML tree view that shows your project's file structure with collapsible directories.
-
-## Usage
-
-Run the visualization script from your project root:
-
-```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/visualize.py .
-```
-
-This creates `codebase-map.html` in the current directory and opens it in your default browser.
-
-## What the visualization shows
-
-- **Collapsible directories**: Click folders to expand/collapse
-- **File sizes**: Displayed next to each file
-- **Colors**: Different colors for different file types
-- **Directory totals**: Shows aggregate size of each folder
-````
-
-将其保存到 `~/.claude/skills/codebase-visualizer/scripts/visualize.py`。此脚本扫描目录树并生成一个自包含的 HTML 文件，包含：
-
-* 一个**摘要侧边栏**，显示文件计数、目录计数、总大小和文件类型数量
-* 一个**条形图**，按文件类型（按大小排名前 8）分解代码库
-* 一个**可折叠树**，你可以在其中展开和折叠目录，带有颜色编码的文件类型指示器
-
-该脚本需要 Python 3，但仅使用内置库：
-
-```python expandable theme={null}
-#!/usr/bin/env python3
-"""Generate an interactive collapsible tree visualization of a codebase."""
-
-import json
-import sys
-import webbrowser
-from html import escape
-from pathlib import Path
-from collections import Counter
-
-IGNORE = {'.git', 'node_modules', '__pycache__', '.venv', 'venv', 'dist', 'build'}
-
-def scan(path: Path, stats: dict) -> dict:
-    result = {"name": path.name, "children": [], "size": 0}
-    try:
-        for item in sorted(path.iterdir()):
-            if item.name in IGNORE or item.name.startswith('.'):
-                continue
-            if item.is_file():
-                size = item.stat().st_size
-                ext = item.suffix.lower() or '(no ext)'
-                result["children"].append({"name": item.name, "size": size, "ext": ext})
-                result["size"] += size
-                stats["files"] += 1
-                stats["extensions"][ext] += 1
-                stats["ext_sizes"][ext] += size
-            elif item.is_dir():
-                stats["dirs"] += 1
-                child = scan(item, stats)
-                if child["children"]:
-                    result["children"].append(child)
-                    result["size"] += child["size"]
-    except PermissionError:
-        pass
-    return result
-
-def generate_html(data: dict, stats: dict, output: Path) -> None:
-    ext_sizes = stats["ext_sizes"]
-    total_size = sum(ext_sizes.values()) or 1
-    sorted_exts = sorted(ext_sizes.items(), key=lambda x: -x[1])[:8]
-    colors = {
-        '.js': '#f7df1e', '.ts': '#3178c6', '.py': '#3776ab', '.go': '#00add8',
-        '.rs': '#dea584', '.rb': '#cc342d', '.css': '#264de4', '.html': '#e34c26',
-        '.json': '#6b7280', '.md': '#083fa1', '.yaml': '#cb171e', '.yml': '#cb171e',
-        '.mdx': '#083fa1', '.tsx': '#3178c6', '.jsx': '#61dafb', '.sh': '#4eaa25',
-    }
-    lang_bars = "".join(
-        f'<div class="bar-row"><span class="bar-label">{ext}</span>'
-        f'<div class="bar" style="width:{(size/total_size)*100}%;background:{colors.get(ext,"#6b7280")}"></div>'
-        f'<span class="bar-pct">{(size/total_size)*100:.1f}%</span></div>'
-        for ext, size in sorted_exts
-    )
-    def fmt(b):
-        if b < 1024: return f"{b} B"
-        if b < 1048576: return f"{b/1024:.1f} KB"
-        return f"{b/1048576:.1f} MB"
-
-    html = f'''<!DOCTYPE html>
-<html><head>
-  <meta charset="utf-8"><title>Codebase Explorer</title>
-  <style>
-    body {{ font: 14px/1.5 system-ui, sans-serif; margin: 0; background: #1a1a2e; color: #eee; }}
-    .container {{ display: flex; height: 100vh; }}
-    .sidebar {{ width: 280px; background: #252542; padding: 20px; border-right: 1px solid #3d3d5c; overflow-y: auto; flex-shrink: 0; }}
-    .main {{ flex: 1; padding: 20px; overflow-y: auto; }}
-    h1 {{ margin: 0 0 10px 0; font-size: 18px; }}
-    h2 {{ margin: 20px 0 10px 0; font-size: 14px; color: #888; text-transform: uppercase; }}
-    .stat {{ display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #3d3d5c; }}
-    .stat-value {{ font-weight: bold; }}
-    .bar-row {{ display: flex; align-items: center; margin: 6px 0; }}
-    .bar-label {{ width: 55px; font-size: 12px; color: #aaa; }}
-    .bar {{ height: 18px; border-radius: 3px; }}
-    .bar-pct {{ margin-left: 8px; font-size: 12px; color: #666; }}
-    .tree {{ list-style: none; padding-left: 20px; }}
-    details {{ cursor: pointer; }}
-    summary {{ padding: 4px 8px; border-radius: 4px; }}
-    summary:hover {{ background: #2d2d44; }}
-    .folder {{ color: #ffd700; }}
-    .file {{ display: flex; align-items: center; padding: 4px 8px; border-radius: 4px; }}
-    .file:hover {{ background: #2d2d44; }}
-    .size {{ color: #888; margin-left: auto; font-size: 12px; }}
-    .dot {{ width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }}
-  </style>
-</head><body>
-  <div class="container">
-    <div class="sidebar">
-      <h1>📊 Summary</h1>
-      <div class="stat"><span>Files</span><span class="stat-value">{stats["files"]:,}</span></div>
-      <div class="stat"><span>Directories</span><span class="stat-value">{stats["dirs"]:,}</span></div>
-      <div class="stat"><span>Total size</span><span class="stat-value">{fmt(data["size"])}</span></div>
-      <div class="stat"><span>File types</span><span class="stat-value">{len(stats["extensions"])}</span></div>
-      <h2>By file type</h2>
-      {lang_bars}
-    </div>
-    <div class="main">
-      <h1>📁 {escape(data["name"])}</h1>
-      <ul class="tree" id="root"></ul>
-    </div>
-  </div>
-  <script>
-    const data = {json.dumps(data)};
-    const colors = {json.dumps(colors)};
-    function fmt(b) {{ if (b < 1024) return b + ' B'; if (b < 1048576) return (b/1024).toFixed(1) + ' KB'; return (b/1048576).toFixed(1) + ' MB'; }}
-    function esc(s) {{ return s.replace(/[&<>"']/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c])); }}
-    function render(node, parent) {{
-      if (node.children) {{
-        const det = document.createElement('details');
-        det.open = parent === document.getElementById('root');
-        det.innerHTML = `<summary><span class="folder">📁 ${{esc(node.name)}}</span><span class="size">${{fmt(node.size)}}</span></summary>`;
-        const ul = document.createElement('ul'); ul.className = 'tree';
-        node.children.sort((a,b) => (b.children?1:0)-(a.children?1:0) || a.name.localeCompare(b.name));
-        node.children.forEach(c => render(c, ul));
-        det.appendChild(ul);
-        const li = document.createElement('li'); li.appendChild(det); parent.appendChild(li);
-      }} else {{
-        const li = document.createElement('li'); li.className = 'file';
-        li.innerHTML = `<span class="dot" style="background:${{colors[node.ext]||'#6b7280'}}"></span>${{esc(node.name)}}<span class="size">${{fmt(node.size)}}</span>`;
-        parent.appendChild(li);
-      }}
-    }}
-    data.children.forEach(c => render(c, document.getElementById('root')));
-  </script>
-</body></html>'''
-    output.write_text(html)
-
-if __name__ == '__main__':
-    target = Path(sys.argv[1] if len(sys.argv) > 1 else '.').resolve()
-    stats = {"files": 0, "dirs": 0, "extensions": Counter(), "ext_sizes": Counter()}
-    data = scan(target, stats)
-    out = Path('codebase-map.html')
-    generate_html(data, stats, out)
-    print(f'Generated {out.absolute()}')
-    webbrowser.open(f'file://{out.absolute()}')
-```
-
-要测试，在任何项目中打开 Claude Code 并询问"可视化此代码库。"Claude 运行脚本，该脚本打印生成的文件的路径，例如 `Generated /path/to/codebase-map.html`，并在浏览器中打开它。如果你在无浏览器环境中工作，其中没有浏览器打开，打印的路径确认脚本成功。
-
-此模式适用于任何可视化输出：依赖关系图、测试覆盖率报告、API 文档或数据库架构可视化。捆绑的脚本完成工作，而 Claude 处理编排。
 
 ## 故障排除
 

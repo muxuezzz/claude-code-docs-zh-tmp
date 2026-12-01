@@ -154,13 +154,13 @@ SDK 为代理执行的不同阶段提供 hooks。某些 hooks 在两个 SDK 中�
 | [`UserPromptExpansion`](https://code.claude.com/docs/zh-CN/hooks#userpromptexpansion) | 否 | 是 | 用户输入的命令或 MCP 提示在到达 Claude 之前扩展为提示。当 Claude 自己调用 skill 时不会触发 | 阻止命令直接调用或在输入 skill 时添加上下文 |
 | `MessageDisplay` | 否 | 是 | 包含文本的助手消息完成，每条消息一次，包含完整消息文本 | 重新格式化显示的文本而不更改会话记录 |
 | `Stop` | 是 | 是 | 代理执行停止 | 在退出前保存会话状态 |
-| `StopFailure` | 否 | 是 | 转换以 API 错误结束而不是正常停止 | 记录失败或发送警报 |
+| `StopFailure` | 否 | 是 | 轮次以 API 错误结束而不是正常停止 | 记录失败或发送警报 |
 | `SubagentStart` | 是 | 是 | 子代理初始化 | 跟踪并行任务生成 |
 | `SubagentStop` | 是 | 是 | 子代理完成 | 聚合来自并行任务的结果 |
 | `PreCompact` | 是 | 是 | 对话压缩请求 | 在总结前存档完整记录 |
 | `PostCompact` | 否 | 是 | 对话压缩完成 | 记录生成的摘要 |
 | [`PreModelSwitch`](https://code.claude.com/docs/zh-CN/hooks#premodelswitch) | 否 | 是 | 请求的模型切换，在发生之前（可以阻止） | 阻止切换到特定模型 |
-| [`PostModelSwitch`](https://code.claude.com/docs/zh-CN/hooks#postmodelswitch) | 否 | 是 | 会话的模型更改，包括自动回退 | 为新模型提供 Claude 特定的指导 |
+| [`PostModelSwitch`](https://code.claude.com/docs/zh-CN/hooks#postmodelswitch) | 否 | 是 | 会话的模型更改，包括自动回退 | 向 Claude 提供针对新模型的特定指导 |
 | `PermissionRequest` | 是 | 是 | 工具调用需要权限决定 | 自定义权限处理 |
 | `PermissionDenied` | 否 | 是 | 自动模式拒绝工具调用，包括没有分类器判决的拒绝 | 记录拒绝，或告诉模型它可能重试；Claude Code 对无判决拒绝忽略 `retry: true`。参见 [PermissionDenied](https://code.claude.com/docs/zh-CN/hooks.md#permissiondenied) |
 | `SessionStart` | 否 | 是 | 会话初始化 | 初始化日志记录和遥测 |
@@ -589,7 +589,7 @@ const options = {
 };
 ```
 
-要确认 hook 触发，请注册回调并要求代理将小任务委派给子代理，例如列出当前目录中的文件：当子代理完成时，回调会打印 `[SUBAGENT] Completed:` 行，其中包含子代理的 ID 和脚本路径。
+要确认 hook 触发，请注册回调并要求代理将小任务委派给子代理，例如列出当前目录中的文件：当子代理完成时，回调会打印 `[SUBAGENT] Completed:` 行，其中包含子代理的 ID 和会话记录路径。
 
 ### 从 hooks 发出 HTTP 请求
 
@@ -817,7 +817,7 @@ const myHook: HookCallback = async (input, toolUseID, { signal }) => {
 
 Claude Code 运行每个回调时都有超时限制，您可以在其 `HookMatcher` 上使用 `timeout` 字段（以秒为单位）设置。当您未设置时，Claude Code 使用事件的默认值：大多数事件为 600 秒，`UserPromptSubmit`、`PreModelSwitch` 和 `PostModelSwitch` 为 30 秒，`MessageDisplay` 为 10 秒。Claude Code 在关闭期间运行 `SessionEnd` 回调时使用较短的 [SessionEnd 超时预算](https://code.claude.com/docs/zh-CN/hooks.md#sessionend-input)，默认为 1.5 秒。
 
-当回调超过其超时时间时，Claude Code 会取消它并丢弃其输出，会话继续而不是挂起。接下来发生的情况取决于事件：
+当回调超过其超时时间时，Claude Code 会取消它并丢弃其输出。在以下事件上，Claude Code 随后会阻止该操作，或在没有该回调的情况下继续：
 
 * `PreToolUse`: Claude Code 阻止该工具调用。如果其他所有 hook 均未返回任何内容或仅返回 `allow` 决定，工具结果会告知 Claude 该 hook 未在超时前响应，轮次继续。如果您的另一个 hook 已拒绝该调用，其拒绝仍会传达给 Claude：工具结果包含该 hook 的原因，超时文本可能跟在其后。
 
@@ -828,7 +828,7 @@ Claude Code 运行每个回调时都有超时限制，您可以在其 `HookMatch
 * `SessionStart`：超时的回调计为不返回任何输出，会话继续使用您的其他 `SessionStart` hook 的输出。
 * `PreModelSwitch`：Claude Code 阻止模型切换。未回答的 hook 尚未批准切换。
 * `WorktreeCreate`：worktree 创建失败并报错。
-* 其他事件，如 `Notification`、`PreCompact` 和 `PostModelSwitch`：Claude Code 记录失败并继续。使用 [`onFailure: "block"`](#block-the-action-when-a-callback-fails) 时，`PreCompact` 或 `Elicitation` 上的超时会阻止该操作。
+* `Notification`、`PreCompact` 和 `PostModelSwitch`：Claude Code 记录失败并继续。要在 `PreCompact` 回调超时时阻止压缩，请设置 [`onFailure: "block"`](#block-the-action-when-a-callback-fails)。
 
 主会话中 `Stop` 或 `SessionStart` 回调第一次超时时，Claude Code 还会向消息流添加一个 [`SDKInformationalMessage`](https://code.claude.com/docs/zh-CN/agent-sdk/typescript#sdkinformationalmessage)，说明驱动会话的应用未响应。当您的应用保持无响应时，后续超时不会重复该消息。
 

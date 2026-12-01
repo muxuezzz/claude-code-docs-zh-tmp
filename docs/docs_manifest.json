@@ -6,8 +6,8 @@
       "title": "概述",
       "original_url": "https://code.claude.com/docs/zh-CN/overview",
       "original_md_url": "https://code.claude.com/docs/zh-CN/overview.md",
-      "hash": "8896564292d596a7913771d222b89a607a21386cf4d0aef96c9c02b1691e4bac",
-      "last_updated": "2026-11-01T04:57:55.442882"
+      "hash": "9d575f9ca6613debca13267d9b6dbda6a1511f4e1354119b02fabe6d6c4badf8",
+      "last_updated": "2026-12-01T14:56:06.471543"
     },
     "快速入门/入门/快速入门.md": {
       "level1": "快速入门",
@@ -15,8 +15,8 @@
       "title": "快速入门",
       "original_url": "https://code.claude.com/docs/zh-CN/quickstart",
       "original_md_url": "https://code.claude.com/docs/zh-CN/quickstart.md",
-      "hash": "eeb6c2abd0f41311af9dc3e5fd15dcbc13bf0f260c592cb2f9151d29a3f8cb65",
-      "last_updated": "2026-11-24T16:26:02.705452"
+      "hash": "5b0bdc4933e71f52897d7b697014b82a531191128989132c2ab439ecd2cc9ac0",
+      "last_updated": "2026-12-01T14:56:07.175568"
     },
     "快速入门/核心概念/Claude_Code_如何工作.md": {
       "level1": "快速入门",
@@ -24,8 +24,8 @@
       "title": "Claude Code 如何工作",
       "original_url": "https://code.claude.com/docs/zh-CN/how-claude-code-works",
       "original_md_url": "https://code.claude.com/docs/zh-CN/how-claude-code-works.md",
-      "hash": "8e57c7bf4a1280cebf5f5c2e7dbed3411850a5fb0b75ff4f951eb749fabba9f6",
-      "last_updated": "2026-11-24T16:26:03.263612"
+      "hash": "538bbd2f044d1bc0703f231023c8b1161370186e1c905605a228934cf3f893eb",
+      "last_updated": "2026-12-01T14:56:07.859510"
     },
     "快速入门/核心概念/扩展_Claude_Code.md": {
       "level1": "快速入门",
@@ -33,8 +33,8 @@
       "title": "扩展 Claude Code",
       "original_url": "https://code.claude.com/docs/zh-CN/features-overview",
       "original_md_url": "https://code.claude.com/docs/zh-CN/features-overview.md",
-      "hash": "f75eee4320aae23f87c0db49ba0bea353f485d4b0c4e3a03efb9ded819fb8949",
-      "last_updated": "2026-11-24T16:26:03.827615"
+      "hash": "44e86f5c72085eea3702aa3322d1c7b4f4410fd31e6571a7b510c8ed374341cc",
+      "last_updated": "2026-12-01T14:56:08.591507"
     },
     "快速入门/核心概念/探索_.claude_目录.md": {
       "level1": "快速入门",
@@ -42,8 +42,8 @@
       "title": "探索 .claude 目录",
       "original_url": "https://code.claude.com/docs/zh-CN/claude-directory",
       "original_md_url": "https://code.claude.com/docs/zh-CN/claude-directory.md",
-      "hash": "be9e4ddbfbedf43390a1d33407d92b429b91c09d6f3c7be423ae2c35a684d746",
-      "last_updated": "2026-11-24T16:26:04.383291"
+      "hash": "7f15e8395fc6cb1a41286d06f312de8ce07e076534f78c7b4b3dd5dae1f0f685",
+      "last_updated": "2026-12-01T14:56:09.692616"
     },
     "快速入门/核心概念/探索上下文窗口.md": {
       "level1": "快速入门",
@@ -60,8 +60,8 @@
       "title": "提示缓存",
       "original_url": "https://code.claude.com/docs/zh-CN/prompt-caching",
       "original_md_url": "https://code.claude.com/docs/zh-CN/prompt-caching.md",
-      "hash": "0e611352bccea731cd81913b9087c909ecca0ce7f3d12378c70ecbeb874ae897",
-      "last_updated": "2026-11-24T16:26:05.499889"
+      "hash": "15468e7cb5d2ba6d04e84948119277a855f0e141230f64e4ab1fa952c5bd5e1e",
+      "last_updated": "2026-12-01T14:56:11.178726"
     },
     "快速入门/使用_Claude_Code/存储指令和记忆.md": {
       "level1": "快速入门",
@@ -69,8 +69,8 @@
       "title": "存储指令和记忆",
       "original_url": "https://code.claude.com/docs/zh-CN/memory",
       "original_md_url": "https://code.claude.com/docs/zh-CN/memory.md",
-      "hash": "6293861425f11c62e049a635ff8f31127c4c0ece018e9d86ce952c952f43a38c",
-      "last_updated": "2026-11-24T16:26:06.070459"
+      "hash": "e26291b2057fe52885220895706afd00f04d61bd09675eec739733cfbbab02c5",
+      "last_updated": "2026-12-01T14:56:11.739306"
     },
     "快速入门/使用_Claude_Code/管理会话.md": {
       "level1": "快速入门",
@@ -78,8 +78,8 @@
       "title": "管理会话",
       "original_url": "https://code.claude.com/docs/zh-CN/sessions",
       "original_md_url": "https://code.claude.com/docs/zh-CN/sessions.md",
-      "hash": "37d015aa3aaa30e61acc6af96091cd076eb9b3519a593b9e8faf5a6123d4406a",
-      "last_updated": "2026-11-24T16:26:06.622890"
+      "hash": "0f6622534c11aaca9d1e283712873c38a2147ddbae5495e1a404f52f86c945ad",
+      "last_updated": "2026-12-01T14:56:12.486083"
     },
     "快速入门/使用_Claude_Code/常见工作流程.md": {
       "level1": "快速入门",
@@ -105,8 +105,8 @@
       "title": "最佳实践",
       "original_url": "https://code.claude.com/docs/zh-CN/best-practices",
       "original_md_url": "https://code.claude.com/docs/zh-CN/best-practices.md",
-      "hash": "8ede2f8add6b3d30975fa467ac773e983b8a8af6bda1c8f7b24d92bdc3bd84be",
-      "last_updated": "2026-11-24T16:26:08.297561"
+      "hash": "4c85915b1326259591598f47a53884395c2d8546c85be732d91204784bb17ba8",
+      "last_updated": "2026-12-01T14:56:14.895562"
     },
     "快速入门/平台与集成/概览.md": {
       "level1": "快速入门",
@@ -114,8 +114,8 @@
       "title": "概览",
       "original_url": "https://code.claude.com/docs/zh-CN/platforms",
       "original_md_url": "https://code.claude.com/docs/zh-CN/platforms.md",
-      "hash": "4750291badc8b3a86837734466faaa64e54dfcccb8a659082e284d168f7d1861",
-      "last_updated": "2026-11-24T16:26:08.846752"
+      "hash": "6105d339bd484085e817790ad6f1d1f2440be8b745869b283433a7690e75c601",
+      "last_updated": "2026-12-01T14:56:15.558084"
     },
     "快速入门/平台与集成/Remote_Control.md": {
       "level1": "快速入门",
@@ -123,8 +123,8 @@
       "title": "Remote Control",
       "original_url": "https://code.claude.com/docs/zh-CN/remote-control",
       "original_md_url": "https://code.claude.com/docs/zh-CN/remote-control.md",
-      "hash": "94287065872777f9aaac1b6fcc459a2f9843bb22413c8d2f3e3ea1f222bc3ff5",
-      "last_updated": "2026-11-24T16:26:09.415984"
+      "hash": "b16fc5fc954b3849499d7359a0f3a55f91a85d8a9273f2a967a7a5be742fb2c1",
+      "last_updated": "2026-12-01T14:56:16.129338"
     },
     "快速入门/平台与集成/Projects.md": {
       "level1": "快速入门",
@@ -132,8 +132,8 @@
       "title": "Projects",
       "original_url": "https://code.claude.com/docs/zh-CN/claude-projects",
       "original_md_url": "https://code.claude.com/docs/zh-CN/claude-projects.md",
-      "hash": "5df3f3afa1947306a94f62fb2e0b14ce53c890a9e1957ed4aedc568409ef2b58",
-      "last_updated": "2026-11-24T16:26:09.992345"
+      "hash": "4959f3f8b279c43c3ba7f4b225cddbba05ddfb60d070d8e1a785ab7193e3d053",
+      "last_updated": "2026-12-01T14:56:16.865641"
     },
     "快速入门/平台与集成/移动版.md": {
       "level1": "快速入门",
@@ -141,8 +141,8 @@
       "title": "移动版",
       "original_url": "https://code.claude.com/docs/zh-CN/mobile",
       "original_md_url": "https://code.claude.com/docs/zh-CN/mobile.md",
-      "hash": "168fd1cab12574e8f14c166cf31d8143ab682f118d7541a2f59fe62002648b3a",
-      "last_updated": "2026-11-24T16:26:10.535899"
+      "hash": "608ab03110a0fb7374589c0f8ceecc76dfa01d17430c2886877812812215666c",
+      "last_updated": "2026-12-01T14:56:17.576343"
     },
     "快速入门/平台与集成/Chrome_扩展程序.md": {
       "level1": "快速入门",
@@ -150,8 +150,8 @@
       "title": "Chrome 扩展程序",
       "original_url": "https://code.claude.com/docs/zh-CN/chrome",
       "original_md_url": "https://code.claude.com/docs/zh-CN/chrome.md",
-      "hash": "47be9bfe04d5aaf9827cda653c2acaef49bcec76a94fbb750333346ecd13967b",
-      "last_updated": "2026-11-24T16:26:11.085600"
+      "hash": "6f7c9af1a841fe506f06c3b96572dd57f79af410cb2ce15dcd8a96868e8d87f3",
+      "last_updated": "2026-12-01T14:56:18.286899"
     },
     "快速入门/平台与集成/Computer_use（预览版）.md": {
       "level1": "快速入门",
@@ -159,8 +159,8 @@
       "title": "Computer use（预览版）",
       "original_url": "https://code.claude.com/docs/zh-CN/computer-use",
       "original_md_url": "https://code.claude.com/docs/zh-CN/computer-use.md",
-      "hash": "63e5417293b04172c469e782d6d23a6bc26ed85ddef39f035c6e10a806eb686b",
-      "last_updated": "2026-11-24T16:26:11.656093"
+      "hash": "cb6c6dc6b90ed147c39a1d5bdfee22926d11ec566672a2dab79fe73263c73855",
+      "last_updated": "2026-12-01T14:56:18.984540"
     },
     "快速入门/平台与集成/Visual_Studio_Code.md": {
       "level1": "快速入门",
@@ -168,8 +168,8 @@
       "title": "Visual Studio Code",
       "original_url": "https://code.claude.com/docs/zh-CN/vs-code",
       "original_md_url": "https://code.claude.com/docs/zh-CN/vs-code.md",
-      "hash": "1e755d655900a510c9a232c77b573a4b4ae0bf7b29f9f999ed8bcd2b678b8a8b",
-      "last_updated": "2026-11-24T16:26:12.221783"
+      "hash": "a2a49cff7834b0bcbdfb0b4a5689b48970aba30fea5eee3cfa79f7bfd748cf95",
+      "last_updated": "2026-12-01T14:56:19.867097"
     },
     "快速入门/平台与集成/JetBrains_IDEs.md": {
       "level1": "快速入门",
@@ -186,8 +186,8 @@
       "title": "Slack 中的 Claude Code",
       "original_url": "https://code.claude.com/docs/zh-CN/slack",
       "original_md_url": "https://code.claude.com/docs/zh-CN/slack.md",
-      "hash": "3cf83c17f150967825d17a45b429b69d0703fd03278215e10df5793132c02456",
-      "last_updated": "2026-11-24T16:26:13.320311"
+      "hash": "bf8ebbbaa602315a83db04c691b6f527f8fde8b590415bb5b2559bfbc15872b2",
+      "last_updated": "2026-12-01T14:56:21.225026"
     },
     "快速入门/代码审查与_Pull_Request/Claude_Ship.md": {
       "level1": "快速入门",
@@ -213,8 +213,8 @@
       "title": "概述",
       "original_url": "https://code.claude.com/docs/zh-CN/agents",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agents.md",
-      "hash": "9707ff8fd12bb1e18b6dfca72c7dce390e38905f2a9881e2cac855621204ca56",
-      "last_updated": "2026-11-01T04:58:08.414309"
+      "hash": "f94f7d8210e9142459ccd0519d2a700265fc88f9d2a2d359fc9f7cbb5c2e2ce6",
+      "last_updated": "2026-12-01T14:56:23.356276"
     },
     "使用_Claude_Code_构建/Agent_与并行工作/创建自定义_subagents.md": {
       "level1": "使用 Claude Code 构建",
@@ -222,8 +222,8 @@
       "title": "创建自定义 subagents",
       "original_url": "https://code.claude.com/docs/zh-CN/sub-agents",
       "original_md_url": "https://code.claude.com/docs/zh-CN/sub-agents.md",
-      "hash": "94b51ed52d6b7ac0e0b0f45b67354068ed2006926f2775fbd7eb68a6d5327570",
-      "last_updated": "2026-11-24T16:26:15.565682"
+      "hash": "d026bc24ed768589b5b818beeac77f95e93b2f0388e20aa62679d109ac598cda",
+      "last_updated": "2026-12-01T14:56:24.230683"
     },
     "使用_Claude_Code_构建/Agent_与并行工作/Agent_视图.md": {
       "level1": "使用 Claude Code 构建",
@@ -231,8 +231,8 @@
       "title": "Agent 视图",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-view",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-view.md",
-      "hash": "36c2171daa8abcb205a3b69f223cbcb35c449e618852b1690d69bc1a64619a05",
-      "last_updated": "2026-11-24T16:26:16.158478"
+      "hash": "97c686e0d1810c3c169b80fe6e60251fb7560539f38990d3643f9b82be761f54",
+      "last_updated": "2026-12-01T14:56:25.091650"
     },
     "使用_Claude_Code_构建/Agent_与并行工作/运行代理团队.md": {
       "level1": "使用 Claude Code 构建",
@@ -240,8 +240,8 @@
       "title": "运行代理团队",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-teams",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-teams.md",
-      "hash": "7a8ef7aed6964150ec3161033a4905a378ea623186a28ee63e01a06462708a52",
-      "last_updated": "2026-11-24T16:26:16.715832"
+      "hash": "e33ac7b2ea9313b1d90871ea9d8519229444840b464543459be0b7ad2b636176",
+      "last_updated": "2026-12-01T14:56:25.816691"
     },
     "使用_Claude_Code_构建/Agent_与并行工作/跨会话消息传递.md": {
       "level1": "使用 Claude Code 构建",
@@ -249,8 +249,8 @@
       "title": "跨会话消息传递",
       "original_url": "https://code.claude.com/docs/zh-CN/cross-session-messaging",
       "original_md_url": "https://code.claude.com/docs/zh-CN/cross-session-messaging.md",
-      "hash": "2cbcedbad4b770eb8534d85423101d1bb8dfd5d09fa9169431d8bffddd1f5156",
-      "last_updated": "2026-11-24T16:26:17.506328"
+      "hash": "147a20f8b50f56cf640b48f32100c6f8ef95b034ed80ac72436a23906dadd57a",
+      "last_updated": "2026-12-01T14:56:26.502488"
     },
     "使用_Claude_Code_构建/Agent_与并行工作/动态工作流.md": {
       "level1": "使用 Claude Code 构建",
@@ -258,8 +258,8 @@
       "title": "动态工作流",
       "original_url": "https://code.claude.com/docs/zh-CN/workflows",
       "original_md_url": "https://code.claude.com/docs/zh-CN/workflows.md",
-      "hash": "11cfaa2dc536d2a89f85ca628289cea9c9dde317d2acaa17feb3ee5aa64a2966",
-      "last_updated": "2026-11-24T16:26:18.838070"
+      "hash": "101886cd1bca26e51847bb1c72d99f3de571385dff4b33ee4ebe92c2fef616c7",
+      "last_updated": "2026-12-01T14:56:27.338682"
     },
     "使用_Claude_Code_构建/Agent_与并行工作/使用_worktrees_隔离会话.md": {
       "level1": "使用 Claude Code 构建",
@@ -267,8 +267,8 @@
       "title": "使用 worktrees 隔离会话",
       "original_url": "https://code.claude.com/docs/zh-CN/worktrees",
       "original_md_url": "https://code.claude.com/docs/zh-CN/worktrees.md",
-      "hash": "bf19cf51ad5642476f7ed588714045b5e20066ce3a838e81f00150feac71609a",
-      "last_updated": "2026-11-24T16:26:19.421435"
+      "hash": "bd6bfcfdfe1e224c7cde4c0c127e9b6a7736a00d08f889224eb13685a43e2ce3",
+      "last_updated": "2026-12-01T14:56:28.067986"
     },
     "使用_Claude_Code_构建/MCP/快速入门.md": {
       "level1": "使用 Claude Code 构建",
@@ -285,8 +285,8 @@
       "title": "参考",
       "original_url": "https://code.claude.com/docs/zh-CN/mcp",
       "original_md_url": "https://code.claude.com/docs/zh-CN/mcp.md",
-      "hash": "45d8243d1477cbacfee9ef4137e69fc3be45a7e4f25968664dd4d4524d808468",
-      "last_updated": "2026-11-24T16:26:20.541023"
+      "hash": "ce6b3ce0a245634155c62026601ef95a66dda6f12466361539959107cda320ca",
+      "last_updated": "2026-12-01T14:56:29.411861"
     },
     "使用_Claude_Code_构建/Skills/使用_skills_扩展_Claude.md": {
       "level1": "使用 Claude Code 构建",
@@ -294,8 +294,8 @@
       "title": "使用 skills 扩展 Claude",
       "original_url": "https://code.claude.com/docs/zh-CN/skills",
       "original_md_url": "https://code.claude.com/docs/zh-CN/skills.md",
-      "hash": "cbf0c2c10a7ebf8f803aa978f08bf4982537867fa6b075b5e4d9c51edb2afa28",
-      "last_updated": "2026-11-24T16:26:21.105969"
+      "hash": "825239e739d040ba51f59926d0c221479fb6b5ff0360b8b695cd52573f0d4e4d",
+      "last_updated": "2026-12-01T14:56:29.991430"
     },
     "使用_Claude_Code_构建/Artifact/将会话输出作为_artifacts_共享.md": {
       "level1": "使用 Claude Code 构建",
@@ -303,8 +303,8 @@
       "title": "将会话输出作为 artifacts 共享",
       "original_url": "https://code.claude.com/docs/zh-CN/artifacts",
       "original_md_url": "https://code.claude.com/docs/zh-CN/artifacts.md",
-      "hash": "ba859baf9536ba91932c79ee908f89ec3ab63c66eef4907594f4d3d4f5ccd0ee",
-      "last_updated": "2026-11-24T16:26:21.670018"
+      "hash": "87222cb0147fadf1083d588d32a0790b87426bccd642a83d7f669ca4e732caaf",
+      "last_updated": "2026-12-01T14:56:30.730711"
     },
     "使用_Claude_Code_构建/自动化/使用_hooks_自动化.md": {
       "level1": "使用 Claude Code 构建",
@@ -312,8 +312,8 @@
       "title": "使用 hooks 自动化",
       "original_url": "https://code.claude.com/docs/zh-CN/hooks-guide",
       "original_md_url": "https://code.claude.com/docs/zh-CN/hooks-guide.md",
-      "hash": "552a0a467b10ef329406a6b0a932ce5679bcc8e352da374b07793073315b6cc1",
-      "last_updated": "2026-11-24T16:26:22.236815"
+      "hash": "8e7044afd7cc18c6a05c4fadbc4ced391e4d3ac534d360591b6aad1eba4e6624",
+      "last_updated": "2026-12-01T14:56:31.496765"
     },
     "使用_Claude_Code_构建/自动化/将外部事件推送到_Claude.md": {
       "level1": "使用 Claude Code 构建",
@@ -321,8 +321,8 @@
       "title": "将外部事件推送到 Claude",
       "original_url": "https://code.claude.com/docs/zh-CN/channels",
       "original_md_url": "https://code.claude.com/docs/zh-CN/channels.md",
-      "hash": "2056d474480cf0c43da610b737d7a962140d70772e3dde661c674a2dae5eb58e",
-      "last_updated": "2026-11-24T16:26:22.788858"
+      "hash": "763dcb8fc207d4ee815f8f86f718ed477fb493048cc23ea4c0a01a59f566b089",
+      "last_updated": "2026-12-01T14:56:32.259015"
     },
     "使用_Claude_Code_构建/自动化/按计划运行提示词.md": {
       "level1": "使用 Claude Code 构建",
@@ -330,8 +330,8 @@
       "title": "按计划运行提示词",
       "original_url": "https://code.claude.com/docs/zh-CN/scheduled-tasks",
       "original_md_url": "https://code.claude.com/docs/zh-CN/scheduled-tasks.md",
-      "hash": "339cbe7be4e15c37138d5d3f67ac7cc9c9e52470b9b96035dcfadb508e81dbd0",
-      "last_updated": "2026-11-24T16:26:23.347736"
+      "hash": "2bbfa0476dea65038009e261541a6386af9735822ea2209aea1d8e25ba13a068",
+      "last_updated": "2026-12-01T14:56:32.959528"
     },
     "使用_Claude_Code_构建/自动化/目标.md": {
       "level1": "使用 Claude Code 构建",
@@ -339,8 +339,8 @@
       "title": "目标",
       "original_url": "https://code.claude.com/docs/zh-CN/goal",
       "original_md_url": "https://code.claude.com/docs/zh-CN/goal.md",
-      "hash": "f9fa71fe7a5fa7abaf9fc6cc5a6975bc103eb6165b5e4201e3efbd6c2190d42c",
-      "last_updated": "2026-11-24T16:26:23.951331"
+      "hash": "052aa679b1f02b0457860ce8429aa9e58ec62e183dac3b10a44c4e902a0e875f",
+      "last_updated": "2026-12-01T14:56:33.625072"
     },
     "使用_Claude_Code_构建/自动化/编程使用.md": {
       "level1": "使用 Claude Code 构建",
@@ -348,8 +348,8 @@
       "title": "编程使用",
       "original_url": "https://code.claude.com/docs/zh-CN/headless",
       "original_md_url": "https://code.claude.com/docs/zh-CN/headless.md",
-      "hash": "02ed0f1e63a9857954d8cacc3d38ef9d26a9cf598a0051c327ecb25e0eb2382c",
-      "last_updated": "2026-11-24T16:26:24.506698"
+      "hash": "114c94c502e13ac66486ac4962f979942e6a41dcb4338e77d41188e09e80fb0f",
+      "last_updated": "2026-12-01T14:56:34.380324"
     },
     "使用_Claude_Code_构建/自动化/从链接启动会话.md": {
       "level1": "使用 Claude Code 构建",
@@ -366,8 +366,8 @@
       "title": "Monorepos 和大型存储库",
       "original_url": "https://code.claude.com/docs/zh-CN/large-codebases",
       "original_md_url": "https://code.claude.com/docs/zh-CN/large-codebases.md",
-      "hash": "95bf1241310bc561f0b78de762e390f1b3c58389bb0b45baf05cc39c2e2028ed",
-      "last_updated": "2026-11-24T16:26:25.624381"
+      "hash": "8cf4e82ecbcf9319e8c7cbbecc2c5e5aa1ae35a9d5f94b68e0a3238d6f84ffa7",
+      "last_updated": "2026-12-01T14:56:35.790324"
     },
     "使用_Claude_Code_构建/故障排除/排查安装和登录问题.md": {
       "level1": "使用 Claude Code 构建",
@@ -375,8 +375,8 @@
       "title": "排查安装和登录问题",
       "original_url": "https://code.claude.com/docs/zh-CN/troubleshoot-install",
       "original_md_url": "https://code.claude.com/docs/zh-CN/troubleshoot-install.md",
-      "hash": "312ea3b050b80939573e14b0ac3a1a8859836f1b89c751879550cacbddd5b65d",
-      "last_updated": "2026-11-24T16:26:26.185551"
+      "hash": "6ee697a1c967ae49b5a96de7c2d24cf776359bba7d693c2ea102ea7ca3f89b7a",
+      "last_updated": "2026-12-01T14:56:36.634295"
     },
     "使用_Claude_Code_构建/故障排除/排除性能和稳定性问题.md": {
       "level1": "使用 Claude Code 构建",
@@ -393,8 +393,8 @@
       "title": "调试配置",
       "original_url": "https://code.claude.com/docs/zh-CN/debug-your-config",
       "original_md_url": "https://code.claude.com/docs/zh-CN/debug-your-config.md",
-      "hash": "f2bff0389d6ed08b95f2c76eea1d8e4bdd901a127182ad5795cfb641d2feba2f",
-      "last_updated": "2026-11-24T16:26:27.319663"
+      "hash": "27802c376bca2684b1511e670f03cb687462cbe5a248c2f661cf895a69965c54",
+      "last_updated": "2026-12-01T14:56:38.486246"
     },
     "使用_Claude_Code_构建/故障排除/错误参考.md": {
       "level1": "使用 Claude Code 构建",
@@ -402,8 +402,8 @@
       "title": "错误参考",
       "original_url": "https://code.claude.com/docs/zh-CN/errors",
       "original_md_url": "https://code.claude.com/docs/zh-CN/errors.md",
-      "hash": "c164658e7e10712187c8bc335d89dc5beb8968d78b7d158d384c6316b0f05de4",
-      "last_updated": "2026-11-24T16:26:27.932774"
+      "hash": "45c19d2b59b7bb6ca267fc4612d8d73c32d20316c89dd779e6cb491ed018aa39",
+      "last_updated": "2026-12-01T14:56:39.700010"
     },
     "插件/插件/概览.md": {
       "level1": "插件",
@@ -411,8 +411,8 @@
       "title": "概览",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/overview",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/overview.md",
-      "hash": "667c65dbca4bfecc63a4a0038ae503736ddc5ec7c78af4d9873dab7610b38294",
-      "last_updated": "2026-11-24T16:26:28.672160"
+      "hash": "c2e7bb36dc4401596f7d1cda842b9891e53bf41c067b59697dfbb3475ea8de6b",
+      "last_updated": "2026-12-01T14:56:40.388943"
     },
     "插件/使用插件/安装和管理插件.md": {
       "level1": "插件",
@@ -438,8 +438,8 @@
       "title": "代码智能",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/code-intelligence",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/code-intelligence.md",
-      "hash": "43e03f1e4861d6d12ce9aa986464d004539bf3d63e9945b777e13038838128e3",
-      "last_updated": "2026-11-24T16:26:31.285962"
+      "hash": "aa8346a0148a173214a50f18418515ca509976dbf073e704a242cadb7abb4973",
+      "last_updated": "2026-12-01T14:56:42.675566"
     },
     "插件/使用插件/安全和信任.md": {
       "level1": "插件",
@@ -456,8 +456,8 @@
       "title": "创建插件",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/create",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/create.md",
-      "hash": "167ff7f9504007e416df1e35f26557ca1150b48f7d6a4c9853984b0b7a89c425",
-      "last_updated": "2026-11-24T16:26:33.997277"
+      "hash": "505dd7f4e56e9b07823e905ca26d07391ab603f694b08855e23d43520c6eb4a5",
+      "last_updated": "2026-12-01T14:56:44.030361"
     },
     "插件/创建插件/添加组件.md": {
       "level1": "插件",
@@ -465,8 +465,8 @@
       "title": "添加组件",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/components",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/components.md",
-      "hash": "04f46fce29b28a47817ec5bb97f17989dff1d2ee1044310ce9eb570561f98052",
-      "last_updated": "2026-11-24T16:26:34.619114"
+      "hash": "da9a7f6e767b668ff027a8c11be3b059dadc9a0101bf32e86c0dd7d6a9ac10da",
+      "last_updated": "2026-12-01T14:56:44.832991"
     },
     "插件/创建插件/依赖.md": {
       "level1": "插件",
@@ -483,8 +483,8 @@
       "title": "使用 evals 测试插件",
       "original_url": "https://code.claude.com/docs/zh-CN/plugin-evals",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugin-evals.md",
-      "hash": "779397dc06192ef153ab48e36a0aa65ab26abe8fe63a862d4b4e3da75a96993e",
-      "last_updated": "2026-11-24T16:26:35.819633"
+      "hash": "8d468b7ef28014926cbcd6f34a7f87b671614fcf5f838e014e10ded8b6b48040",
+      "last_updated": "2026-12-01T14:56:46.106784"
     },
     "插件/创建插件/发布插件.md": {
       "level1": "插件",
@@ -492,8 +492,8 @@
       "title": "发布插件",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/publish",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/publish.md",
-      "hash": "e6b89226ab878147cb10bba285bb5d9ef55c04214c8f1c0891ab8d17504e06c1",
-      "last_updated": "2026-11-24T16:26:36.616643"
+      "hash": "2242667e3bd0c052526de5d2b6efa8c83338c6961c6f3bd425d6be6a6543a579",
+      "last_updated": "2026-12-01T14:56:46.819732"
     },
     "插件/创建插件/测量成本和使用情况.md": {
       "level1": "插件",
@@ -519,8 +519,8 @@
       "title": "概览",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/mods/overview",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/mods/overview.md",
-      "hash": "ef2460689d48f57c5dfc8d8e59fcce111b0171adefaf7d2c834325b627a9edc4",
-      "last_updated": "2026-11-24T16:26:38.762185"
+      "hash": "d2bf419d2d390a84a366c02069d5de5bdd1627064804b81c5a83ba19727cca49",
+      "last_updated": "2026-12-01T14:56:49.029894"
     },
     "插件/mod/创建一个_mod.md": {
       "level1": "插件",
@@ -528,8 +528,8 @@
       "title": "创建一个 mod",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/mods/create",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/mods/create.md",
-      "hash": "c0a6777797cca828584636cdb2a39298e2924b252f4cf853b967d31f5ba7a8b6",
-      "last_updated": "2026-11-24T16:26:39.587762"
+      "hash": "ce83551ccb683cb238451ca244320692dcda52e477a09586ac2b9ba396404378",
+      "last_updated": "2026-12-01T14:56:49.860307"
     },
     "插件/mod/参考.md": {
       "level1": "插件",
@@ -537,8 +537,8 @@
       "title": "参考",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/mods/reference",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/mods/reference.md",
-      "hash": "a4e7b7063ae52472216cc020b76fca362513c7a31ad847da48adf9dbd4d17931",
-      "last_updated": "2026-11-24T16:26:40.236986"
+      "hash": "e6fc5fb4e5d3c18b6590ee224a3922b44775978d02bb38ffbccfe4086e83a090",
+      "last_updated": "2026-12-01T14:56:50.556889"
     },
     "插件/运营市场/创建一个_marketplace.md": {
       "level1": "插件",
@@ -546,8 +546,8 @@
       "title": "创建一个 marketplace",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/create-marketplace",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/create-marketplace.md",
-      "hash": "b845710cc2737f9fc2746b3120be4ad5ce0168d13905c2264dab1d1a95d95ffd",
-      "last_updated": "2026-11-24T16:26:40.973754"
+      "hash": "dd312b8c6230bdc7113a061ca3ee0f351885048dd4743117ba7bd4d0aef2a951",
+      "last_updated": "2026-12-01T14:56:51.260737"
     },
     "插件/运营市场/托管_marketplace.md": {
       "level1": "插件",
@@ -555,8 +555,8 @@
       "title": "托管 marketplace",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/host-marketplace",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/host-marketplace.md",
-      "hash": "588305332d99f31b3ec9aed8defd806157de5448250319ed3c782937f31c1000",
-      "last_updated": "2026-11-24T16:26:41.714046"
+      "hash": "bae5153446522e921666df9a9c9e57386c1ddfb751d20a5832cd04ed9c815ca8",
+      "last_updated": "2026-12-01T14:56:51.982211"
     },
     "插件/运营市场/推荐插件.md": {
       "level1": "插件",
@@ -564,8 +564,8 @@
       "title": "推荐插件",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/relevance",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/relevance.md",
-      "hash": "173f141ee4194819a7f261c26849a20f0048b3228b4ba402cbbb058a1965a808",
-      "last_updated": "2026-11-24T16:26:42.428625"
+      "hash": "8096ff03c045bdabee062a2b0604dbea386141cd18f37a4f001e05fb59563759",
+      "last_updated": "2026-12-01T14:56:53.843368"
     },
     "插件/管理组织的插件/为您的组织管理_plugins.md": {
       "level1": "插件",
@@ -573,8 +573,8 @@
       "title": "为您的组织管理 plugins",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/org",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/org.md",
-      "hash": "f6ff8a9323eba7f72926622c3fbfec68b45c9b43e1052abf0b499f5a334804a4",
-      "last_updated": "2026-11-24T16:26:43.201895"
+      "hash": "36936f11a975955f66b3fcd3573568501e2c453b5f27da5d36a105ba7a1d7a24",
+      "last_updated": "2026-12-01T14:56:54.577783"
     },
     "插件/管理组织的插件/为您的组织管理_mods.md": {
       "level1": "插件",
@@ -582,8 +582,8 @@
       "title": "为您的组织管理 mods",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/mods/admin",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/mods/admin.md",
-      "hash": "a4bebb3d658ac460ff6f0dcc113cf5e3ae1c5500446def76f1b6d4925e2b1ab1",
-      "last_updated": "2026-11-24T16:26:43.834489"
+      "hash": "bc1d776e9f2134ee4cc61d554e13e4288a31dada0ca6c48320a7739acf174304",
+      "last_updated": "2026-12-01T14:56:55.339557"
     },
     "插件/故障排除/故障排除.md": {
       "level1": "插件",
@@ -591,8 +591,8 @@
       "title": "故障排除",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/troubleshooting",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/troubleshooting.md",
-      "hash": "95cbb11d6a0cca71ad205ed298ff0cfc4891c10d6781628b5f58c94769d705eb",
-      "last_updated": "2026-11-24T16:26:44.471256"
+      "hash": "d3f6d20218b029d92bfcdc5381893a0a2657bb3d1f6ea1667e0674e36df4f4c6",
+      "last_updated": "2026-12-01T14:56:56.111735"
     },
     "插件/故障排除/加载参考.md": {
       "level1": "插件",
@@ -600,8 +600,8 @@
       "title": "加载参考",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/loading",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/loading.md",
-      "hash": "56e8b4bdcc362775276eff504303a1b502dce110de5bf6948cb49c78cee7a712",
-      "last_updated": "2026-11-24T16:26:45.109829"
+      "hash": "1c296196d58929698dad5badacf7fc877cbde2063ead7b0812ad62df5399ed1c",
+      "last_updated": "2026-12-01T14:56:57.051315"
     },
     "插件/参考/Manifest_参考.md": {
       "level1": "插件",
@@ -609,8 +609,8 @@
       "title": "Manifest 参考",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/manifest-reference",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/manifest-reference.md",
-      "hash": "7dd256f906c8274125c4a3f8793133b8c07f520ed24d2b0f07d05ccdce988ef5",
-      "last_updated": "2026-11-24T16:26:45.728749"
+      "hash": "203ddd008f79c736a806637d93618dda280fda5a1f7aa646db12d9c4bc4114fd",
+      "last_updated": "2026-12-01T14:56:57.754886"
     },
     "插件/参考/市场参考.md": {
       "level1": "插件",
@@ -618,8 +618,8 @@
       "title": "市场参考",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/marketplace-reference",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/marketplace-reference.md",
-      "hash": "8430a0e29427c9a19d0d6c79f749ca1499de40ff6d9f7f3b48212341e0ab79ce",
-      "last_updated": "2026-11-24T16:26:46.504132"
+      "hash": "0be6cfb4d369b3a682b7cb87045328aa53c3adc94ddad0449b91530690e67468",
+      "last_updated": "2026-12-01T14:56:58.519301"
     },
     "插件/参考/插件命令.md": {
       "level1": "插件",
@@ -627,8 +627,8 @@
       "title": "插件命令",
       "original_url": "https://code.claude.com/docs/zh-CN/plugins/cli-reference",
       "original_md_url": "https://code.claude.com/docs/zh-CN/plugins/cli-reference.md",
-      "hash": "f34e36a4d87183c7b5a18d7f960edd7b42c329a879fe084ca83e170cb963d0f2",
-      "last_updated": "2026-11-24T16:26:47.192592"
+      "hash": "30c8dd1823a8af5b467b9345a22018b9a54bb80f57e5f5e70fb9f663d6d355eb",
+      "last_updated": "2026-12-01T14:56:59.282299"
     },
     "管理/设置与访问/管理概述.md": {
       "level1": "管理",
@@ -636,8 +636,8 @@
       "title": "管理概述",
       "original_url": "https://code.claude.com/docs/zh-CN/admin-setup",
       "original_md_url": "https://code.claude.com/docs/zh-CN/admin-setup.md",
-      "hash": "59db63028b5e98d7d6ddbc6bfb4b43fff12e9a6d6a800195d34f959df292607a",
-      "last_updated": "2026-11-24T16:26:47.756536"
+      "hash": "12f653a1c3f299e4947d18bbbf075aee7bac8d9106395c8125e27ef191694ec8",
+      "last_updated": "2026-12-01T14:57:00.020672"
     },
     "管理/设置与访问/高级设置.md": {
       "level1": "管理",
@@ -645,8 +645,8 @@
       "title": "高级设置",
       "original_url": "https://code.claude.com/docs/zh-CN/setup",
       "original_md_url": "https://code.claude.com/docs/zh-CN/setup.md",
-      "hash": "01ec2c7ac4b2313ad773c62692a96383d9623c56e275e7762acc99801bb5d271",
-      "last_updated": "2026-11-24T16:26:48.318059"
+      "hash": "0637ccccf0674be9bc8cd420c3bf49f662d3a7df759de9e9de858f89ef6cb25c",
+      "last_updated": "2026-12-01T14:57:00.787810"
     },
     "管理/设置与访问/身份验证.md": {
       "level1": "管理",
@@ -654,8 +654,8 @@
       "title": "身份验证",
       "original_url": "https://code.claude.com/docs/zh-CN/authentication",
       "original_md_url": "https://code.claude.com/docs/zh-CN/authentication.md",
-      "hash": "4522dc086812bb4dc58990b63b6483920fca4917166d55b9756d80dfe557cba2",
-      "last_updated": "2026-11-24T16:26:48.884192"
+      "hash": "d9cf26ae0247cda7b0c6a3d7a40f25bc827eb5a90c969126987bed9de62a0b1e",
+      "last_updated": "2026-12-01T14:57:01.480913"
     },
     "管理/设置与访问/托管设置.md": {
       "level1": "管理",
@@ -663,8 +663,8 @@
       "title": "托管设置",
       "original_url": "https://code.claude.com/docs/zh-CN/managed-settings",
       "original_md_url": "https://code.claude.com/docs/zh-CN/managed-settings.md",
-      "hash": "7fe17d176b27da7d0304d5a049c8434be627394727dc63f1f89ddfc32cd56374",
-      "last_updated": "2026-11-24T16:26:49.438700"
+      "hash": "0215819f4d78b00f8187ed312ef5fdc59371a4eb3460a25b998f7276edb06e40",
+      "last_updated": "2026-12-01T14:57:02.245935"
     },
     "管理/设置与访问/服务器管理的设置.md": {
       "level1": "管理",
@@ -672,8 +672,8 @@
       "title": "服务器管理的设置",
       "original_url": "https://code.claude.com/docs/zh-CN/server-managed-settings",
       "original_md_url": "https://code.claude.com/docs/zh-CN/server-managed-settings.md",
-      "hash": "1e1e6ed382e4a6c5c96295ae1e78e2a4b3e4653df15bff5dc3be4ca180624486",
-      "last_updated": "2026-11-24T16:26:49.999943"
+      "hash": "657ac5cc5ad853cfaf7fd399b54f7b8355e992c4ad5bcb6952829b57d086e29f",
+      "last_updated": "2026-12-01T14:57:03.043623"
     },
     "管理/设置与访问/托管_MCP_配置.md": {
       "level1": "管理",
@@ -681,8 +681,8 @@
       "title": "托管 MCP 配置",
       "original_url": "https://code.claude.com/docs/zh-CN/managed-mcp",
       "original_md_url": "https://code.claude.com/docs/zh-CN/managed-mcp.md",
-      "hash": "05085a3c2d424fbb5420bac421b7de6a0a100f9a1e2382490ade3f9a0863823e",
-      "last_updated": "2026-11-24T16:26:50.554374"
+      "hash": "f81e45ea48d60fe5a0615a2e39a76b1609f4fe6dd0e78a4f2288de8dd1813d03",
+      "last_updated": "2026-12-01T14:57:03.613620"
     },
     "管理/设置与访问/配置自动模式.md": {
       "level1": "管理",
@@ -690,8 +690,8 @@
       "title": "配置自动模式",
       "original_url": "https://code.claude.com/docs/zh-CN/auto-mode-config",
       "original_md_url": "https://code.claude.com/docs/zh-CN/auto-mode-config.md",
-      "hash": "f5a9d6e5ff479346bb9b41ccf8c469ae1c9c221cb1b855d95e8b53639726b151",
-      "last_updated": "2026-11-24T16:26:51.110966"
+      "hash": "025ae4facdbb17b04fbacecc107367072e8fb408778760c1e047803383c9a31c",
+      "last_updated": "2026-12-01T14:57:04.384264"
     },
     "管理/部署/概览.md": {
       "level1": "管理",
@@ -708,8 +708,8 @@
       "title": "功能可用性",
       "original_url": "https://code.claude.com/docs/zh-CN/feature-availability",
       "original_md_url": "https://code.claude.com/docs/zh-CN/feature-availability.md",
-      "hash": "d3ceb2890c9c0267b4a04dfc97f936e91a430c0628a56c06afe1d9668908a869",
-      "last_updated": "2026-11-24T16:26:52.260030"
+      "hash": "c77baab7cbc383eb39102a96eece4395d0a801921542174706bd73f2d6fa033f",
+      "last_updated": "2026-12-01T14:57:06.555994"
     },
     "管理/部署/Amazon_Bedrock.md": {
       "level1": "管理",
@@ -717,8 +717,8 @@
       "title": "Amazon Bedrock",
       "original_url": "https://code.claude.com/docs/zh-CN/amazon-bedrock",
       "original_md_url": "https://code.claude.com/docs/zh-CN/amazon-bedrock.md",
-      "hash": "579ccf15cfbd419351bd29e68c7ec58a2685cc2a40fb72b825baa775422c4e94",
-      "last_updated": "2026-11-24T16:26:52.817273"
+      "hash": "99675c554af91064d703e461791eb134267841cdfeb6d53d6029e89a7a5368f1",
+      "last_updated": "2026-12-01T14:57:07.290416"
     },
     "管理/部署/AWS_上的_Claude_Platform.md": {
       "level1": "管理",
@@ -726,8 +726,8 @@
       "title": "AWS 上的 Claude Platform",
       "original_url": "https://code.claude.com/docs/zh-CN/claude-platform-on-aws",
       "original_md_url": "https://code.claude.com/docs/zh-CN/claude-platform-on-aws.md",
-      "hash": "1be2f425cf26ff9ceab0662b691582beaf19ad2cc6596590e5144edf07376415",
-      "last_updated": "2026-11-24T16:26:53.371821"
+      "hash": "4d332ba5f13945a4109e0386cc8b5aec401cb0a4366617b29c0cc4e8946be97b",
+      "last_updated": "2026-12-01T14:57:08.010809"
     },
     "管理/部署/Google_Cloud_上的_Claude_模型（由_Anthropic_管理）.md": {
       "level1": "管理",
@@ -744,8 +744,8 @@
       "title": "Google Cloud 的 Agent Platform",
       "original_url": "https://code.claude.com/docs/zh-CN/google-vertex-ai",
       "original_md_url": "https://code.claude.com/docs/zh-CN/google-vertex-ai.md",
-      "hash": "cd7328380c00dc1a70ac32febb0c3075b9c7709da07299f99793a7a37c2dfb34",
-      "last_updated": "2026-11-24T16:26:54.471812"
+      "hash": "f000f203917e904487ac3cc4b03173997e7815135492f28713263288a1450a2a",
+      "last_updated": "2026-12-01T14:57:09.570368"
     },
     "管理/部署/Microsoft_Foundry.md": {
       "level1": "管理",
@@ -753,8 +753,8 @@
       "title": "Microsoft Foundry",
       "original_url": "https://code.claude.com/docs/zh-CN/microsoft-foundry",
       "original_md_url": "https://code.claude.com/docs/zh-CN/microsoft-foundry.md",
-      "hash": "bd763780e705a07626156c53b7a1ebbc219e1189d75263d0d0d61fa3bfe79c37",
-      "last_updated": "2026-11-24T16:26:55.024982"
+      "hash": "cedbf22636fd7a25c59f8e4dd1888d777a08385f08679f23f4f983ff44a0b778",
+      "last_updated": "2026-12-01T14:57:10.502879"
     },
     "管理/部署/网络配置.md": {
       "level1": "管理",
@@ -762,8 +762,8 @@
       "title": "网络配置",
       "original_url": "https://code.claude.com/docs/zh-CN/network-config",
       "original_md_url": "https://code.claude.com/docs/zh-CN/network-config.md",
-      "hash": "3f36566c8db0d741bc47cf2f56c2433ea51fafcac06be20a24fdaff338d83b4f",
-      "last_updated": "2026-11-24T16:26:55.580888"
+      "hash": "6ba20cedc36e05a99f3dc1f56b966f6eda1b9e2ba2ca554062813b22c38f19e6",
+      "last_updated": "2026-12-01T14:57:11.219078"
     },
     "管理/部署/企业启动器.md": {
       "level1": "管理",
@@ -798,8 +798,8 @@
       "title": "监控",
       "original_url": "https://code.claude.com/docs/zh-CN/monitoring-usage",
       "original_md_url": "https://code.claude.com/docs/zh-CN/monitoring-usage.md",
-      "hash": "546ffa1623559262c739a8ceb9144c44cae6e7af73edbffe62436592b7237ba2",
-      "last_updated": "2026-11-24T16:26:57.828490"
+      "hash": "3fd85131da83f9b9b267fb74f6f0f799ad224adee5aacd679195b85bf9345b91",
+      "last_updated": "2026-12-01T14:57:15.770950"
     },
     "管理/用量与费用/成本.md": {
       "level1": "管理",
@@ -807,8 +807,8 @@
       "title": "成本",
       "original_url": "https://code.claude.com/docs/zh-CN/costs",
       "original_md_url": "https://code.claude.com/docs/zh-CN/costs.md",
-      "hash": "20dd8af5a5dd919188b046a26a3b87a3eb002dacfe27438c6c68a96f187bed02",
-      "last_updated": "2026-11-24T16:26:58.382803"
+      "hash": "01956df5be791b21480d19bf6085f0dd79e1c1dc9895067f0d7d0ac09a6a5cc9",
+      "last_updated": "2026-12-01T14:57:16.492923"
     },
     "管理/用量与费用/使用分析跟踪团队使用情况.md": {
       "level1": "管理",
@@ -834,8 +834,8 @@
       "title": "数据使用",
       "original_url": "https://code.claude.com/docs/zh-CN/data-usage",
       "original_md_url": "https://code.claude.com/docs/zh-CN/data-usage.md",
-      "hash": "9c7192e78074b8e56c412fe448e44ac85751a06cedc39a963f88ab7779a30af1",
-      "last_updated": "2026-11-24T16:27:00.050061"
+      "hash": "7b014a8b2fcc635ea8ee792fbca9ca51fd8da7a871a220c508b6b589058b0059",
+      "last_updated": "2026-12-01T14:57:19.724021"
     },
     "管理/安全与数据/零数据保留.md": {
       "level1": "管理",
@@ -843,8 +843,8 @@
       "title": "零数据保留",
       "original_url": "https://code.claude.com/docs/zh-CN/zero-data-retention",
       "original_md_url": "https://code.claude.com/docs/zh-CN/zero-data-retention.md",
-      "hash": "8d2279e6460f3f493061d483478fb2c7e938a4c123fabc6bf9bd3256b2743525",
-      "last_updated": "2026-11-24T16:27:00.606712"
+      "hash": "3384bd5260eca5296d4fada7a82f6bc23257176dead04f7e36c99b4a8df65362",
+      "last_updated": "2026-12-01T14:57:20.388016"
     },
     "管理/安全与数据/HIPAA_设置.md": {
       "level1": "管理",
@@ -870,8 +870,8 @@
       "title": "倡导者工具包",
       "original_url": "https://code.claude.com/docs/zh-CN/champion-kit",
       "original_md_url": "https://code.claude.com/docs/zh-CN/champion-kit.md",
-      "hash": "2284eb8f6124cbd7efb73eeda63e35d353aa33dd05b064611b1d8dc5f7f1fcdb",
-      "last_updated": "2026-11-24T16:27:02.274675"
+      "hash": "982c72b8dfe1a22491bf6dcfe85405bf9e3f6a468c225bbbcba34786784d60bf",
+      "last_updated": "2026-12-01T14:57:22.530685"
     },
     "配置/设置/设置文件和优先级.md": {
       "level1": "配置",
@@ -879,8 +879,8 @@
       "title": "设置文件和优先级",
       "original_url": "https://code.claude.com/docs/zh-CN/settings",
       "original_md_url": "https://code.claude.com/docs/zh-CN/settings.md",
-      "hash": "09b736c0077193c66b7cf966238ce8e2c8673c01c1862dcffcc1b535d32e9f15",
-      "last_updated": "2026-11-24T16:27:02.823276"
+      "hash": "571185568f5a8f44715d7de22ba67ae58265ce4ac445239243c7519c29635ddc",
+      "last_updated": "2026-12-01T14:57:23.346412"
     },
     "配置/设置/所有设置.md": {
       "level1": "配置",
@@ -888,8 +888,8 @@
       "title": "所有设置",
       "original_url": "https://code.claude.com/docs/zh-CN/settings-reference",
       "original_md_url": "https://code.claude.com/docs/zh-CN/settings-reference.md",
-      "hash": "c7eeae6eebecdc33412811a2952a270ad27d69ea0f93080d474dc36262afbe29",
-      "last_updated": "2026-11-24T16:27:03.425109"
+      "hash": "9ea09449d7a7c8d401fada2645f5dcd7d3f09ea32e5be92ef09fe8ab97c7d6be",
+      "last_updated": "2026-12-01T14:57:24.617207"
     },
     "配置/设置/示例设置文件.md": {
       "level1": "配置",
@@ -897,8 +897,8 @@
       "title": "示例设置文件",
       "original_url": "https://code.claude.com/docs/zh-CN/settings-example",
       "original_md_url": "https://code.claude.com/docs/zh-CN/settings-example.md",
-      "hash": "e41b2dab4a258b3c50f5c6982113943912bef19d116197f3bb59bd9e83bc52ad",
-      "last_updated": "2026-11-24T16:27:03.976269"
+      "hash": "a2e62d15173a229d5c03067de248de99439a8edb724958e87298304df8c62da6",
+      "last_updated": "2026-12-01T14:57:25.879374"
     },
     "配置/权限和沙箱隔离/权限.md": {
       "level1": "配置",
@@ -906,8 +906,8 @@
       "title": "权限",
       "original_url": "https://code.claude.com/docs/zh-CN/permissions",
       "original_md_url": "https://code.claude.com/docs/zh-CN/permissions.md",
-      "hash": "dffbedc573c36a24180d48590f6bfe99a1896c92e6cd2b66028e87ed87889cda",
-      "last_updated": "2026-11-24T16:27:04.548951"
+      "hash": "0f668ac4957fd2e910f4b379e5fbec07f8471365427d676d332df52653998314",
+      "last_updated": "2026-12-01T14:57:26.674448"
     },
     "配置/权限和沙箱隔离/权限模式.md": {
       "level1": "配置",
@@ -915,8 +915,8 @@
       "title": "权限模式",
       "original_url": "https://code.claude.com/docs/zh-CN/permission-modes",
       "original_md_url": "https://code.claude.com/docs/zh-CN/permission-modes.md",
-      "hash": "655172e4c5582601dd6d59e35d63f52a663fe1061a0caf656966a877e74f882b",
-      "last_updated": "2026-11-24T16:27:05.129451"
+      "hash": "577239b41157562a50dae23f74d783a1a7fe214c708aee5fd87f73bba4269a3f",
+      "last_updated": "2026-12-01T14:57:27.776963"
     },
     "配置/权限和沙箱隔离/分类器请求费用.md": {
       "level1": "配置",
@@ -924,8 +924,8 @@
       "title": "分类器请求费用",
       "original_url": "https://code.claude.com/docs/zh-CN/auto-mode-classifier-billing",
       "original_md_url": "https://code.claude.com/docs/zh-CN/auto-mode-classifier-billing.md",
-      "hash": "153754610ebea09c7abc99f2fff5807d347213a3e8dda0452078faac382ed84d",
-      "last_updated": "2026-11-24T16:27:05.695198"
+      "hash": "83d44fead262e5da5a25dc1fbd5ad036bf74c10dcfd54caf518d5b4f477d65c7",
+      "last_updated": "2026-12-01T14:57:28.424084"
     },
     "配置/权限和沙箱隔离/Bash_沙箱.md": {
       "level1": "配置",
@@ -942,8 +942,8 @@
       "title": "沙箱环境",
       "original_url": "https://code.claude.com/docs/zh-CN/sandbox-environments",
       "original_md_url": "https://code.claude.com/docs/zh-CN/sandbox-environments.md",
-      "hash": "ff23f614f9a67b4e8fc26c5b69488cca4ced20e4c63e793c34f65f2e218df8c8",
-      "last_updated": "2026-11-24T16:27:06.854330"
+      "hash": "acfd1ac2e28f3c2f973f06b1e3fda7d8980c472f4e43c7dd8adebe5bdef573be",
+      "last_updated": "2026-12-01T14:57:29.987676"
     },
     "配置/环境/云环境.md": {
       "level1": "配置",
@@ -951,8 +951,8 @@
       "title": "云环境",
       "original_url": "https://code.claude.com/docs/zh-CN/cloud-environments",
       "original_md_url": "https://code.claude.com/docs/zh-CN/cloud-environments.md",
-      "hash": "35c67d8263b0482cafeb7986aee1c1073f6f827278db6ed823570ae5d8b74103",
-      "last_updated": "2026-11-24T16:27:07.406415"
+      "hash": "9aeac227ece0b01f1a72060c2029ff0ffffae1fbe181ad97abd3a506b85186df",
+      "last_updated": "2026-12-01T14:57:30.801253"
     },
     "配置/模型与回复/模型配置.md": {
       "level1": "配置",
@@ -960,8 +960,8 @@
       "title": "模型配置",
       "original_url": "https://code.claude.com/docs/zh-CN/model-config",
       "original_md_url": "https://code.claude.com/docs/zh-CN/model-config.md",
-      "hash": "13bdd17b3fd5e03fe2a2e33b29aa7dea4a6751eea0666db1d459c07d4bbff665",
-      "last_updated": "2026-11-24T16:27:07.965908"
+      "hash": "4b92a64881f688bc7419aa290277798250a98e1d6bbedb45cc59f5d27f41424e",
+      "last_updated": "2026-12-01T14:57:31.379132"
     },
     "配置/模型与回复/使用快速模式加快响应速度.md": {
       "level1": "配置",
@@ -969,8 +969,8 @@
       "title": "使用快速模式加快响应速度",
       "original_url": "https://code.claude.com/docs/zh-CN/fast-mode",
       "original_md_url": "https://code.claude.com/docs/zh-CN/fast-mode.md",
-      "hash": "f3a43e17b9dce3be3778fe657cd3e70471f46c76e0eb1ff221d0ed34ded2dcbb",
-      "last_updated": "2026-11-24T16:27:08.523447"
+      "hash": "09287cfc3d4d97b268acc96df68fc122517e16f4b6da7c750e95de55aed4f51a",
+      "last_updated": "2026-12-01T14:57:32.092459"
     },
     "配置/模型与回复/使用顾问工具升级困难决策.md": {
       "level1": "配置",
@@ -978,8 +978,8 @@
       "title": "使用顾问工具升级困难决策",
       "original_url": "https://code.claude.com/docs/zh-CN/advisor",
       "original_md_url": "https://code.claude.com/docs/zh-CN/advisor.md",
-      "hash": "055a732c8c573127d089742f9e7d3147c4affc576df50258a2f5fea55978654c",
-      "last_updated": "2026-11-24T16:27:09.075020"
+      "hash": "d2559f273a061f8d4f009d20e2d7d4894905a47c586193bdb22aec5cd0403129",
+      "last_updated": "2026-12-01T14:57:32.781638"
     },
     "配置/模型与回复/Code_Mode.md": {
       "level1": "配置",
@@ -987,8 +987,8 @@
       "title": "Code Mode",
       "original_url": "https://code.claude.com/docs/zh-CN/code-mode",
       "original_md_url": "https://code.claude.com/docs/zh-CN/code-mode.md",
-      "hash": "e12a7b35be114bc5a303076d8ee501fb33aaf8e778e6aa57e9bfba6497578cde",
-      "last_updated": "2026-11-24T16:27:09.629320"
+      "hash": "426460bf805ceaf15ea7402bbac09915807f68abe3b2c0c761049918ebf552ce",
+      "last_updated": "2026-12-01T14:57:34.807732"
     },
     "配置/模型与回复/输出样式.md": {
       "level1": "配置",
@@ -996,8 +996,8 @@
       "title": "输出样式",
       "original_url": "https://code.claude.com/docs/zh-CN/output-styles",
       "original_md_url": "https://code.claude.com/docs/zh-CN/output-styles.md",
-      "hash": "c284c529b35b8ce7ce7b1f867cd34808834e1d12086b0414d55a1945a97df9ed",
-      "last_updated": "2026-11-24T16:27:10.181065"
+      "hash": "91acd5c8c8dbaca77abdec7afebf774e225bf867da8273fc826040b27e3416b0",
+      "last_updated": "2026-12-01T14:57:36.502258"
     },
     "配置/界面/终端配置.md": {
       "level1": "配置",
@@ -1005,8 +1005,8 @@
       "title": "终端配置",
       "original_url": "https://code.claude.com/docs/zh-CN/terminal-config",
       "original_md_url": "https://code.claude.com/docs/zh-CN/terminal-config.md",
-      "hash": "880f7178a74116d49ebfe3f6d7ca8d0132ced3855782ee9cdec9cbeb69ab6463",
-      "last_updated": "2026-11-24T16:27:10.731692"
+      "hash": "9dd6e89e613d61ac397a89546a737d397d064bc642c840dd6ae203b21b5ce86b",
+      "last_updated": "2026-12-01T14:57:37.201719"
     },
     "配置/界面/全屏渲染.md": {
       "level1": "配置",
@@ -1014,8 +1014,8 @@
       "title": "全屏渲染",
       "original_url": "https://code.claude.com/docs/zh-CN/fullscreen",
       "original_md_url": "https://code.claude.com/docs/zh-CN/fullscreen.md",
-      "hash": "d652bd52904236d0b4a3ba3cbec1b549162b2b5df57c9966c4ec02c36d86553a",
-      "last_updated": "2026-11-24T16:27:11.295903"
+      "hash": "2ec62d7692b00565383a5794834b99f676dddc61649ae0c50a47593543d597b3",
+      "last_updated": "2026-12-01T14:57:37.888672"
     },
     "配置/界面/屏幕阅读器模式.md": {
       "level1": "配置",
@@ -1023,8 +1023,8 @@
       "title": "屏幕阅读器模式",
       "original_url": "https://code.claude.com/docs/zh-CN/accessibility",
       "original_md_url": "https://code.claude.com/docs/zh-CN/accessibility.md",
-      "hash": "340c14c6852eeab8c315d66a83ae454fa00cee5055688048abdb42cf21cd78e4",
-      "last_updated": "2026-11-01T04:58:56.161107"
+      "hash": "42977fb4730a30ee65bf5298ff23043ce23426d7dee8d2c33482e29d4cd57e17",
+      "last_updated": "2026-12-01T14:57:38.554953"
     },
     "配置/界面/语音听写.md": {
       "level1": "配置",
@@ -1032,8 +1032,8 @@
       "title": "语音听写",
       "original_url": "https://code.claude.com/docs/zh-CN/voice-dictation",
       "original_md_url": "https://code.claude.com/docs/zh-CN/voice-dictation.md",
-      "hash": "bce4a1a5c8de88ec011427b49dfa07f87c70a3e8b60db24f2e0a9db1d59006ab",
-      "last_updated": "2026-11-24T16:27:12.402499"
+      "hash": "fd890e06a27d89e1f99abeca45bfa6df9a023b6d2ea92e5c3e91baaee1f6ca6d",
+      "last_updated": "2026-12-01T14:57:39.315659"
     },
     "配置/界面/自定义状态行.md": {
       "level1": "配置",
@@ -1041,8 +1041,8 @@
       "title": "自定义状态行",
       "original_url": "https://code.claude.com/docs/zh-CN/statusline",
       "original_md_url": "https://code.claude.com/docs/zh-CN/statusline.md",
-      "hash": "63d0c4c2ff3f9f0468a6b0227427934c6e42fce29c8dde2c1a0d374a12176f6f",
-      "last_updated": "2026-11-24T16:27:12.965586"
+      "hash": "fbabfc438d8ffb3882aebbc34b3b747ba4270f3b911ccb438b2e76baa3bf8326",
+      "last_updated": "2026-12-01T14:57:40.190721"
     },
     "配置/界面/自定义快捷键.md": {
       "level1": "配置",
@@ -1050,8 +1050,8 @@
       "title": "自定义快捷键",
       "original_url": "https://code.claude.com/docs/zh-CN/keybindings",
       "original_md_url": "https://code.claude.com/docs/zh-CN/keybindings.md",
-      "hash": "0c22779c9d9db8059666a00cf3e3510052b242e5698d6e3b0d483702582b71dd",
-      "last_updated": "2026-11-24T16:27:13.521128"
+      "hash": "f0e6adab999aaec018f796bd369fea99bcb919c8749b046e6e5300476b0ac418",
+      "last_updated": "2026-12-01T14:57:40.971665"
     },
     "参考/参考/CLI_参考.md": {
       "level1": "参考",
@@ -1059,8 +1059,8 @@
       "title": "CLI 参考",
       "original_url": "https://code.claude.com/docs/zh-CN/cli-reference",
       "original_md_url": "https://code.claude.com/docs/zh-CN/cli-reference.md",
-      "hash": "daa7ce840a97d4e40d1ed41a7bbff195fb9ea56ea6f299b04856457ba7aa55b8",
-      "last_updated": "2026-11-24T16:27:14.086468"
+      "hash": "da34cb22f1afcb8381e13477a322fccda9b2a15d4108805962a6bdca79da600f",
+      "last_updated": "2026-12-01T14:57:41.685223"
     },
     "参考/参考/命令.md": {
       "level1": "参考",
@@ -1068,8 +1068,8 @@
       "title": "命令",
       "original_url": "https://code.claude.com/docs/zh-CN/commands",
       "original_md_url": "https://code.claude.com/docs/zh-CN/commands.md",
-      "hash": "cac595fbb582eab21f7ced1d61a8e91f647d2216456aa9f0e49f6e9c41fa9b77",
-      "last_updated": "2026-11-24T16:27:14.647934"
+      "hash": "3133519679f3dd1dd0b7363942ba622685d87f8022a78197d9844c9feafcdf9e",
+      "last_updated": "2026-12-01T14:57:42.851619"
     },
     "参考/参考/环境变量.md": {
       "level1": "参考",
@@ -1077,8 +1077,8 @@
       "title": "环境变量",
       "original_url": "https://code.claude.com/docs/zh-CN/env-vars",
       "original_md_url": "https://code.claude.com/docs/zh-CN/env-vars.md",
-      "hash": "f71025400dfda2c81b19ea0b612d238d7ab5b4e99ce76be5dc845b19b6df1839",
-      "last_updated": "2026-11-24T16:27:15.251450"
+      "hash": "2e7793f4c16f3c2496dd43d470dc9ebe3a12d1349cd8d13154ca89bee2baefcf",
+      "last_updated": "2026-12-01T14:57:43.433090"
     },
     "参考/参考/工具参考.md": {
       "level1": "参考",
@@ -1086,8 +1086,8 @@
       "title": "工具参考",
       "original_url": "https://code.claude.com/docs/zh-CN/tools-reference",
       "original_md_url": "https://code.claude.com/docs/zh-CN/tools-reference.md",
-      "hash": "2bafb02e9d058ebd919f275dd3a56df57987e553a9d304b522e0e8b51c9d7b62",
-      "last_updated": "2026-11-24T16:27:15.824274"
+      "hash": "85c0956141e4384f758cd520e3f1046d0275bf3996602c05c375140914d81592",
+      "last_updated": "2026-12-01T14:57:44.989557"
     },
     "参考/参考/交互模式.md": {
       "level1": "参考",
@@ -1095,8 +1095,8 @@
       "title": "交互模式",
       "original_url": "https://code.claude.com/docs/zh-CN/interactive-mode",
       "original_md_url": "https://code.claude.com/docs/zh-CN/interactive-mode.md",
-      "hash": "d5154fb023b4570a8b59de56ec8961a2e2482d791017f5857941d1c11551a1c1",
-      "last_updated": "2026-11-24T16:27:16.417850"
+      "hash": "b2908ad67396a2e863d218288169f12b29340f8adf400f5f010712882c876273",
+      "last_updated": "2026-12-01T14:57:45.783263"
     },
     "参考/参考/Checkpointing.md": {
       "level1": "参考",
@@ -1104,8 +1104,8 @@
       "title": "Checkpointing",
       "original_url": "https://code.claude.com/docs/zh-CN/checkpointing",
       "original_md_url": "https://code.claude.com/docs/zh-CN/checkpointing.md",
-      "hash": "99b0bb145dc1ee89adfeee39589b3710cb635b8ef35d3b890a539145189fd029",
-      "last_updated": "2026-11-24T16:27:16.975359"
+      "hash": "fd6fb04d78dc7bb0a967cba9799681a752c903f77430cb40b17f86707d90f47e",
+      "last_updated": "2026-12-01T14:57:46.450131"
     },
     "参考/参考/Hooks_参考.md": {
       "level1": "参考",
@@ -1113,8 +1113,8 @@
       "title": "Hooks 参考",
       "original_url": "https://code.claude.com/docs/zh-CN/hooks",
       "original_md_url": "https://code.claude.com/docs/zh-CN/hooks.md",
-      "hash": "86b7bc657cbff6172c7d05f87126947371b1a9d36f9d2023af640130f0f5296a",
-      "last_updated": "2026-11-24T16:27:17.562503"
+      "hash": "421d95b39618a697616820812f9c8c379e6124bfb2dd45b8343b7288caa6ca65",
+      "last_updated": "2026-12-01T14:57:47.470697"
     },
     "参考/参考/Channels_参考.md": {
       "level1": "参考",
@@ -1131,8 +1131,8 @@
       "title": "术语表",
       "original_url": "https://code.claude.com/docs/zh-CN/glossary",
       "original_md_url": "https://code.claude.com/docs/zh-CN/glossary.md",
-      "hash": "32b679b6f2839f3c5f2706f4e6987ca5fc64d91587031b37065e4f70864e0206",
-      "last_updated": "2026-11-24T16:27:18.687794"
+      "hash": "2bcc08b8f015e262717457869d93f3781dc14757602eee1abc23f0a2a1eb71ea",
+      "last_updated": "2026-12-01T14:57:48.917522"
     },
     "Agent_SDK/Agent_SDK/概览.md": {
       "level1": "Agent SDK",
@@ -1167,8 +1167,8 @@
       "title": "故障排除",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/troubleshooting",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/troubleshooting.md",
-      "hash": "7a00386b5f49c53fd096c4a0640e6ad594c401090a116c382b929d570dbba903",
-      "last_updated": "2026-11-24T16:27:22.658300"
+      "hash": "36f436a174cfcf5be024583eeab4969ce116fceab69645658bf76ecab828355e",
+      "last_updated": "2026-12-01T14:57:54.789468"
     },
     "Agent_SDK/构建_Agent/配置你的代理.md": {
       "level1": "Agent SDK",
@@ -1176,8 +1176,8 @@
       "title": "配置你的代理",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/configuration",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/configuration.md",
-      "hash": "5a205ec6f8031ffcf9ad659b156fa7893287cc9e24cc898b44977e71e21c2253",
-      "last_updated": "2026-11-24T16:27:23.766764"
+      "hash": "9483b2a2eb78ea7b500ad64d7e8d8ab29b9cfbf7207782a026b9a5f8e1711d75",
+      "last_updated": "2026-12-01T14:57:55.356544"
     },
     "Agent_SDK/构建_Agent/示例.md": {
       "level1": "Agent SDK",
@@ -1203,8 +1203,8 @@
       "title": "使用 Claude Code 功能",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/claude-code-features",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/claude-code-features.md",
-      "hash": "8889df45c7558e18c6a4789d7cc4f863e25af00f885fd209bc562bd649ea5bef",
-      "last_updated": "2026-11-24T16:27:26.254851"
+      "hash": "ffc8a4318d373abfb718c49c4b53bdc94b33a1acf8ec12dac3a993aa15de8cfd",
+      "last_updated": "2026-12-01T14:57:57.912453"
     },
     "Agent_SDK/核心概念/使用会话.md": {
       "level1": "Agent SDK",
@@ -1221,8 +1221,8 @@
       "title": "将会话持久化到外部存储",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/session-storage",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/session-storage.md",
-      "hash": "f2aa1a108f173c3878afcd381a4d1aacdc94188988c8202951c425191365a40f",
-      "last_updated": "2026-11-24T16:27:27.859877"
+      "hash": "ada855879c1cc12e8eb76bd72214c21f4348763c061d74f2862a3a9992c1e372",
+      "last_updated": "2026-12-01T14:58:02.232388"
     },
     "Agent_SDK/输入和输出/向正在运行的_Agent_发送消息.md": {
       "level1": "Agent SDK",
@@ -1275,8 +1275,8 @@
       "title": "使用 MCP 连接外部工具",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/mcp",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/mcp.md",
-      "hash": "5c909ffa7ba7aecfa87a0242a3c57c56f5094b8b8d0bb583fb395d1b5ec1746a",
-      "last_updated": "2026-11-24T16:27:32.456808"
+      "hash": "da48e62913d5e44cc05886d707ef13e35ed36eb27b3079be8d38c9d5aecfad32",
+      "last_updated": "2026-12-01T14:58:10.391708"
     },
     "Agent_SDK/使用工具扩展/使用工具搜索扩展到多个工具.md": {
       "level1": "Agent SDK",
@@ -1338,8 +1338,8 @@
       "title": "使用 hooks 拦截和控制代理行为",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/hooks",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/hooks.md",
-      "hash": "c350c15596374fa4b55c3b9c9cc0d89ca3eae0c6b85d5bf3958408fe9e3992e6",
-      "last_updated": "2026-11-24T16:27:37.697578"
+      "hash": "84d5eaeef78d68e17ce9b2912842c4f6eb385d5faceace80f8fea5f9e25f9091",
+      "last_updated": "2026-12-01T14:58:19.853945"
     },
     "Agent_SDK/控制与可观测性/使用checkpointing回滚文件更改.md": {
       "level1": "Agent SDK",
@@ -1365,8 +1365,8 @@
       "title": "使用 OpenTelemetry 进行可观测性",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/observability",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/observability.md",
-      "hash": "f06df72b5c87bbd9068e66bf1c3594ba9654a826e7587a0cf3cf01dd92e5e011",
-      "last_updated": "2026-11-24T16:27:39.991189"
+      "hash": "3be424defc94e571251273ec96a0a1bc24384d036d9f2dbd35327a98d2800d81",
+      "last_updated": "2026-12-01T14:58:23.126249"
     },
     "Agent_SDK/控制与可观测性/跟踪待办事项.md": {
       "level1": "Agent SDK",
@@ -1383,8 +1383,8 @@
       "title": "托管 Agent SDK",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/hosting",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/hosting.md",
-      "hash": "06f29dbce6126abddafdc571bf86ce9791b21406f16d6866fd842a4a3ea689f1",
-      "last_updated": "2026-11-24T16:27:41.467494"
+      "hash": "1d46ba1099a8042776e99869c08929ba2f36c102acc44c025d71080b75157740",
+      "last_updated": "2026-12-01T14:58:24.552393"
     },
     "Agent_SDK/部署/安全部署_AI_代理.md": {
       "level1": "Agent SDK",
@@ -1392,8 +1392,8 @@
       "title": "安全部署 AI 代理",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/secure-deployment",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/secure-deployment.md",
-      "hash": "9009739d443c92e2851e1fbfb477d4024db84133d083985224827420eb68c32b",
-      "last_updated": "2026-11-24T16:27:42.205939"
+      "hash": "9f1128f97cb993146dc94edbdf8aa44cf8231e0bd9f9afe03ed4104e3385c0a8",
+      "last_updated": "2026-12-01T14:58:25.982871"
     },
     "Agent_SDK/SDK_参考/TypeScript_SDK.md": {
       "level1": "Agent SDK",
@@ -1401,8 +1401,8 @@
       "title": "TypeScript SDK",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/typescript",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/typescript.md",
-      "hash": "d773b5d77723334a28d6941af0a17139aaa3935598249e2011a6c8d4e5b250b0",
-      "last_updated": "2026-11-24T16:27:43.344421"
+      "hash": "29173978126f947c54faa584b14cee085ba89365c575ed0816e686dda5a9dae6",
+      "last_updated": "2026-12-01T14:58:26.869346"
     },
     "Agent_SDK/SDK_参考/TypeScript_V2（已移除）.md": {
       "level1": "Agent SDK",
@@ -1419,8 +1419,8 @@
       "title": "Python SDK",
       "original_url": "https://code.claude.com/docs/zh-CN/agent-sdk/python",
       "original_md_url": "https://code.claude.com/docs/zh-CN/agent-sdk/python.md",
-      "hash": "3af86c5a32a371029165aa2c2dc5d9a254546191700686bf459f0810bd2931fb",
-      "last_updated": "2026-11-24T16:27:44.975288"
+      "hash": "9550f0054eaff5bb6e9a03a465afc0c45bd53e693bde61ee9f33c2cc048069d5",
+      "last_updated": "2026-12-01T14:58:29.358744"
     },
     "资源/资源/法律和合规.md": {
       "level1": "资源",
@@ -1437,14 +1437,14 @@
       "title": "更新日志",
       "original_url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "original_raw_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "hash": "035e53be6e3ab96ee2322ff7b2c7c293daa3f204d48cbf090888c193ea5fc324",
-      "last_updated": "2026-11-24T16:27:46.323793",
+      "hash": "e8ea176fa590b49eedb6679b492568394822e713162350a241853fd373ffb53b",
+      "last_updated": "2026-12-01T14:58:30.052363",
       "source": "claude-code-repository"
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-11-24T16:27:46.332130",
-    "fetch_duration_seconds": 109.343614,
+    "last_fetch_completed": "2026-12-01T14:58:30.052741",
+    "fetch_duration_seconds": 148.86521,
     "total_pages_discovered": 159,
     "pages_fetched_successfully": 160,
     "pages_failed": 0,
@@ -1454,7 +1454,7 @@
     "fetch_tool_version": "4.0-hierarchical",
     "structure": "level1(nav-tabs) / level2(sidebar-group-header) / page.md"
   },
-  "last_updated": "2026-11-24T16:27:46.332144",
+  "last_updated": "2026-12-01T14:58:30.052762",
   "base_url": "https://raw.githubusercontent.com/muxuezzz/claude-code-docs-zh-tmp/main/docs/",
   "github_repository": "muxuezzz/claude-code-docs-zh-tmp",
   "github_ref": "main",

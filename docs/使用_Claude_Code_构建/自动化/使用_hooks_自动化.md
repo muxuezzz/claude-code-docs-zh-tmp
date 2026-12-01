@@ -475,6 +475,7 @@ Claude Code 在其生命周期中的特定点触发 hook 事件。当事件触�
 | `Setup` | 当你使用 `--init-only` 启动 Claude Code，或在 `-p` 模式下使用 `--init` 或 `--maintenance` 时。用于 CI 或脚本中的一次性准备 |
 | `UserPromptSubmit` | 当提交提示词时，在 Claude 处理之前。对于 [Claude Code 自行发起的轮次](https://code.claude.com/docs/zh-CN/hooks.md#userpromptsubmit)也会触发 |
 | `UserPromptExpansion` | 当用户输入的命令扩展为提示词时，在到达 Claude 之前。可以阻止扩展 |
+| `PreSkillShellCommand` | 在 skill 的[注入的 shell 命令](https://code.claude.com/docs/zh-CN/skills.md#inject-dynamic-context)运行之前。可以阻止该命令 |
 | `PreToolUse` | 在工具调用执行之前。可以阻止它 |
 | `PermissionRequest` | 当工具调用需要权限决策时 |
 | `PermissionDenied` | 当自动模式拒绝工具调用时，包括没有分类器判决的拒绝。使用 JSON `hookSpecificOutput.retry: true` 来告诉模型它可以重试被拒绝的工具调用。Claude Code 在分类器未产生判决时忽略 `retry` |
@@ -694,6 +695,7 @@ exit 0  # exit 0 = no decision; the normal permission flow applies
 | `ElicitationResult` | MCP 服务器名称 | 与 `Elicitation` 相同的值 |
 | `FileChanged` | 要监视的文字文件名（请参阅 [FileChanged](https://code.claude.com/docs/zh-CN/hooks.md#filechanged)） | `.envrc\|.env` |
 | `UserPromptExpansion` | 命令名称 | 你的 skill 或命令名称 |
+| `PreSkillShellCommand` | 运行该命令的工具 | `Bash`、`PowerShell` |
 | `UserPromptSubmit`、`PostToolBatch`、`Stop`、`TeammateIdle`、`TaskCreated`、`TaskCompleted`、`WorktreeCreate`、`WorktreeRemove`、`CwdChanged`、`MessageDisplay` | 不支持匹配器 | 始终在每次出现时触发 |
 
 下面的选项卡显示不同事件类型上的更多匹配器示例。
@@ -770,7 +772,15 @@ exit 0  # exit 0 = no decision; the normal permission flow applies
 
 `if` 字段使用 [权限规则语法](https://code.claude.com/docs/zh-CN/permissions.md) 按工具名称和参数一起过滤 hook。
 
-例如，这个配置仅在 Claude 使用 `git` 命令而不是所有 Bash 命令时运行 hook：
+在以下工具名称后添加括号括起的模式，例如 `Bash(git *)`：
+
+* **`Bash`、`PowerShell`、[`Monitor`](https://code.claude.com/docs/zh-CN/hooks#match-monitor-commands)**：匹配命令
+* **`Read`、`Edit`、`Write`、`NotebookEdit`**：匹配文件路径。要同时覆盖 `Edit` 和 `Write`，请使用两个处理程序：`"Edit(*.ts)"` 和 `"Write(*.ts)"`
+* **`Grep`、`Glob`**：匹配调用的 `pattern` 参数
+
+对于其他工具，请单独使用工具的完整名称，并在脚本中检查输入。
+
+以下配置在 Claude 使用 `git` 命令时运行 hook：
 
 ```json theme={null}
 {
@@ -803,9 +813,11 @@ exit 0  # exit 0 = no decision; the normal permission flow applies
 
 当 Claude Code 无法将 Bash 输入拆分为子命令时，无论模式如何，它都会运行您的 hook。[Bash 匹配表](https://code.claude.com/docs/zh-CN/hooks.md#bash-if-matching) 涵盖 Claude Code 可以和不能按子命令缩小范围的命令形状。因为过滤器是尽力而为的，请使用 [权限系统](https://code.claude.com/docs/zh-CN/permissions.md) 而不是 hook 来强制执行硬性允许或拒绝。
 
-`if` 字段接受与权限规则相同的模式：`"Bash(git *)"`、`"Edit(*.ts)"` 等。要匹配多个工具名称，使用单独的处理程序，每个都有自己的 `if` 值，或在 `matcher` 级别匹配，其中支持管道交替。
+要匹配多个工具名称，请使用单独的处理程序，每个都有自己的 `if` 值，或在支持管道交替的 `matcher` 级别进行匹配。
 
-`if` 仅适用于工具事件：`PreToolUse`、`PostToolUse`、`PostToolUseFailure`、`PermissionRequest` 和 `PermissionDenied`。将其添加到任何其他事件会阻止 hook 运行。
+> [!NOTE]
+>
+> `if` 仅适用于 `PreToolUse`、`PostToolUse`、`PostToolUseFailure`、`PermissionRequest`、`PermissionDenied` 和 `PreSkillShellCommand`。如果将其添加到任何其他事件上，该 hook 不会运行。
 
 ### 配置 hook 位置
 
@@ -833,7 +845,7 @@ exit 0  # exit 0 = no decision; the normal permission flow applies
 
 模型的唯一工作是返回其决策作为 JSON：
 
-* `"ok": true`：操作继续
+* `"ok": true`：该操作通过此 hook
 * `"ok": false`：发生的情况取决于事件：
   * `Stop` 和 `SubagentStop`：`reason` 被反馈给 Claude，以便它继续工作，除非响应也设置 `"impossible": true` 来标记该条件为永远无法满足的条件，在这种情况下 Claude Code 允许停止并且该轮次结束
   * `PreToolUse`：工具调用被拒绝；默认情况下该轮次结束，拒绝 `reason` 在聊天中显示为警告行。在 hook 上设置 `continueOnBlock: true` 以改为将 `reason` 作为工具错误返回给 Claude，以便它可以调整并继续
@@ -899,7 +911,9 @@ exit 0  # exit 0 = no decision; the normal permission flow applies
 
 使用 `type: "http"` hooks 将事件数据 POST 到 HTTP 端点，而不是运行 shell 命令。端点接收命令 hook 在 stdin 上接收的相同 JSON，并使用相同的 JSON 格式通过 HTTP 响应体返回结果。
 
-当您希望由 web 服务器、云函数或外部服务（例如团队的共享审计服务）处理 hook 逻辑时，HTTP hooks 非常有用。以下配置会将每个成功的工具调用 POST 到本地日志服务：
+当您希望由 web 服务器、云函数或外部服务（例如团队的共享审计服务）处理 hook 逻辑时，HTTP hooks 非常有用。
+
+以下配置会将 [`PostToolUse`](https://code.claude.com/docs/zh-CN/hooks#posttooluse) 事件发送到审计服务，并使用 `MY_TOKEN` 环境变量中的令牌进行身份验证：
 
 ```json theme={null}
 {
@@ -909,7 +923,7 @@ exit 0  # exit 0 = no decision; the normal permission flow applies
         "hooks": [
           {
             "type": "http",
-            "url": "http://localhost:8080/hooks/tool-use",
+            "url": "https://hooks.example.com/tool-use",
             "headers": {
               "Authorization": "Bearer $MY_TOKEN"
             },

@@ -310,7 +310,7 @@ frontmatter 定义子代理的元数据和配置。正文将成为指导子代�
 | `background` | 否 | 设置为 `true` 可使此子代理保持在后台运行，即使 Claude 要求等待它。默认情况下，Claude 从主对话生成的自定义子代理已经会[在后台启动](#run-subagents-in-foreground-or-background) |
 | `omitClaudeMd` | 否 | 设置为 `true` 可使此子代理在启动时的[初始上下文](#what-loads-at-startup)中不包含用户、项目和本地 CLAUDE.md 文件；[托管策略文件](https://code.claude.com/docs/zh-CN/memory.md#how-claude-md-files-load)仍会加载，但[托管子代理](#choose-the-subagent-scope)除外。适用于从委派提示词中获取所需全部信息的子代理。当 Agent 通过 `--agent` 或 `agent` 设置作为主会话 Agent 运行时忽略。需要 Claude Code v2.1.271 或更高版本 |
 | `effort` | 否 | 此子代理活动时的 effort 级别。覆盖会话的 effort 级别，但不覆盖 [`CLAUDE_CODE_EFFORT_LEVEL`](https://code.claude.com/docs/zh-CN/env-vars#variables) 环境变量。选项：`low`、`medium`、`high`、`xhigh`、`max`；可用级别取决于模型。请参阅[选择 effort 级别](#choose-an-effort-level) |
-| `isolation` | 否 | 设置为 `worktree` 可在临时 [git worktree](https://code.claude.com/docs/zh-CN/worktrees.md) 中运行子代理，为其提供仓库的隔离副本，默认从您的[默认分支](https://code.claude.com/docs/zh-CN/worktrees.md#choose-the-base-branch)而不是父会话的 `HEAD` 创建分支。如果子代理未做任何更改，worktree 会被自动清理 |
+| `isolation` | 否 | 设置为 `worktree` 可在临时 [git worktree](https://code.claude.com/docs/zh-CN/worktrees.md) 中运行子代理，为其提供仓库的隔离副本。默认情况下，该副本从您的[默认分支](https://code.claude.com/docs/zh-CN/worktrees.md#choose-the-base-branch)而不是父会话的 `HEAD` 创建分支。如果子代理未做任何更改，Claude Code [可以移除该 worktree](https://code.claude.com/docs/zh-CN/worktrees.md#isolate-subagents-with-worktrees) |
 | `color` | 否 | 子代理在任务列表和会话记录中的显示颜色。接受 `red`、`blue`、`green`、`yellow`、`purple`、`orange`、`pink` 或 `cyan` |
 | `initialPrompt` | 否 | 当此 Agent 作为主会话 Agent 运行时（通过 `--agent` 或 `agent` 设置），作为第一个用户轮次自动提交。会处理其中的[命令](https://code.claude.com/docs/zh-CN/commands.md)和 [skill](https://code.claude.com/docs/zh-CN/skills.md)。添加在任何用户提供的提示词之前。对[插件子代理](#choose-the-subagent-scope)忽略 |
 | `experimental` | 否 | 实验性选项的映射。将其 `cacheTtl` 键设置为 `5m` 或 `1h`，可为此子代理的请求选择[提示缓存生命周期](https://code.claude.com/docs/zh-CN/prompt-caching.md#choose-the-ttl-yourself)，其优先级取决于 frontmatter 在[缓存生命周期优先级](https://code.claude.com/docs/zh-CN/prompt-caching.md#choose-the-ttl-yourself)中的位置。Claude Code 会忽略任何其他值，在您的 Claude 订阅使用使用额度时忽略 `1h`，并且只从子代理文件中读取该字段。需要 Claude Code v2.1.248 或更高版本 |
@@ -367,7 +367,7 @@ experimental:
 
 默认情况下，您定义的[嵌套子代理](#let-subagents-spawn-their-own-subagents)在其父级（即生成它的子代理）的模型上运行。若要让嵌套子代理在其他模型上运行，请将其 `model` 字段设置为该模型。
 
-例如，假设您的主对话在 Opus 上运行，并在 Haiku 上启动了一个审查子代理。默认情况下，当该审查子代理生成以下子代理时，它们会在 Haiku 而不是 Opus 上运行：
+例如，假设您的主对话在 Opus 上运行，并在 Haiku 上启动了一个审查子代理。默认情况下，当该审查子代理生成以下子代理时，它们会在 Haiku 上运行：
 
 * 设置了 `model: inherit` 或没有 `model` 字段的子代理
 * 内置的 Explore、Plan 和 general-purpose 子代理
@@ -410,7 +410,7 @@ experimental:
 
 #### 当允许列表阻止子代理模型时
 
-如果您组织的 [`availableModels`](https://code.claude.com/docs/zh-CN/model-config#restrict-model-selection) 允许列表阻止了为 [`web-fetch`](https://code.claude.com/docs/zh-CN/tools-reference#which-model-the-web-fetch-subagent-runs-on) 以外的子代理设置的模型，子代理会在以下适用的第一项上运行：
+如果您设置中的 [`availableModels`](https://code.claude.com/docs/zh-CN/model-config#restrict-model-selection) 允许列表阻止了为 [`web-fetch`](https://code.claude.com/docs/zh-CN/tools-reference#which-model-the-web-fetch-subagent-runs-on) 以外的子代理设置的模型，子代理会在以下适用的第一项上运行：
 
 1. 对于被阻止的系列别名，在[支持此替换的提供商](https://code.claude.com/docs/zh-CN/model-config.md#restrict-model-selection)上，使用该系列中允许的最新版本
 2. `CLAUDE_CODE_SUBAGENT_MODEL` 中的模型（如果您设置了），遵循同样的规则
@@ -458,7 +458,7 @@ experimental:
 * `WaitForMcpServers`
 * `Workflow`
 
-第二个过滤器适用于在后台运行的子代理。无论子代理在何处运行，`Agent` 和 `ExitPlanMode` 都遵循第一个过滤器的条件。后台子代理保留所有 MCP 工具，如果它通过 [`SubagentHandback`](https://code.claude.com/docs/zh-CN/tools-reference) 报告，还会保留该工具。它还保留 `Read`、`Grep`、`Glob`、`LSP`、`Bash`、`PowerShell`、`Edit`、`Write`、`NotebookEdit`、`WebFetch`、`WebSearch`、`TodoWrite`、`Skill`、`ToolSearch`、`EnterWorktree`、`ExitWorktree`、`Monitor`、`TaskStop`、`SendMessage`、`Artifact`、`ListPlugins`、`ListSkills`、`SearchPlugins` 和 `SearchSkills`。
+第二个过滤器适用于在后台运行的子代理。无论子代理在何处运行，`Agent` 和 `ExitPlanMode` 都遵循第一个过滤器的条件。后台子代理保留所有 MCP 工具，如果它通过 [`SubagentHandback`](https://code.claude.com/docs/zh-CN/tools-reference) 报告，还会保留该工具。它还保留 `Read`、`Grep`、`Glob`、`LSP`、`Bash`、`PowerShell`、`Edit`、`Write`、`NotebookEdit`、`WebFetch`、`WebSearch`、`TodoWrite`、`Skill`、`ToolSearch`、`EnterWorktree`、`ExitWorktree`、`Monitor`、`TaskStop`、`SendMessage`、`Artifact`、`ListPlugins`、`ListSkills`、`SearchPlugins`、`SearchSkills` 和 `REPL`。
 
 不要在后台子代理中依赖其他内置工具：Claude Code 会移除其中的大多数，无论是继承的还是列在 `tools` 字段中的。除非移除后 `tools` 列表[解析结果为空](https://code.claude.com/docs/zh-CN/errors.md#agent-would-be-spawned-with-zero-tools)，否则移除操作不会报告错误。
 
@@ -555,7 +555,7 @@ tools: Agent, Read, Bash
 
 #### 将 MCP 服务器限定于子代理
 
-使用 `mcpServers` 字段为子代理提供对主对话中不可用的 [MCP](https://code.claude.com/docs/zh-CN/mcp.md) 服务器的访问权限。此处定义的内联服务器在子代理启动时连接（需符合[针对 Agent 文件所在文件夹的信任规则](#inline-server-trust)），并在其完成时断开连接。字符串引用共享父会话的连接。
+使用 `mcpServers` 字段为子代理提供对主对话中不可用的 [MCP](https://code.claude.com/docs/zh-CN/mcp.md) 服务器的访问权限。此处定义的内联服务器在子代理启动时连接（需符合[针对 Agent 文件所在文件夹的信任规则](#inline-server-trust)），并在最后一个使用它们的 Agent 完成时断开连接。字符串引用共享父会话的连接。
 
 > [!NOTE]
 >
@@ -714,7 +714,7 @@ the review preferences and corrections you're given.
 
 若要对工具使用进行更动态的控制，请使用 `PreToolUse` hook 在操作执行前对其进行验证。当您需要允许某个工具的部分操作同时阻止其他操作时，这非常有用。
 
-此示例创建一个只允许只读数据库查询的子代理。`PreToolUse` hook 会在每个 Bash 命令执行前运行 `command` 中指定的脚本：
+此示例创建一个只允许只读数据库查询的子代理。`PreToolUse` hook 会在每次 Bash 工具调用执行前运行 `command` 中指定的脚本：
 
 ```yaml theme={null}
 ---
@@ -799,7 +799,7 @@ claude --disallowedTools "Agent(Explore)"
 
 在您信任该文件夹之前，子代理仍会运行，但 Claude Code 会跳过其 frontmatter hook，并在调试日志中记录一条说明如何信任该文件夹的错误。这一规则比设置文件中 hook 的规则更严格：信任父文件夹是不够的，并且 `-p` 会话不算作受信任。[信任文件夹之前会运行什么](https://code.claude.com/docs/zh-CN/permissions.md#what-runs-before-you-trust-a-folder)对这两者进行了比较。
 
-支持所有 [hook 事件](https://code.claude.com/docs/zh-CN/hooks.md#hook-events)。子代理最常用的事件有：
+子代理最常用的 hook 事件有：
 
 | 事件 | 匹配器输入 | 触发时机 |
 | :- | :- | :- |
@@ -911,7 +911,7 @@ claude --agent code-reviewer
 
 Agent 名称会以 `@<name>` 的形式显示在启动标题中，方便您确认其已生效。
 
-这适用于内置和自定义子代理，并且在恢复会话时该选择会保留：Claude Code 会随对话一起恢复该 Agent 的工具限制和模型。如果恢复时该 Agent 已不存在，会话将使用默认工具继续，并显示一条[指明该 Agent 的警告](https://code.claude.com/docs/zh-CN/errors.md#session-agent-no-longer-available)。关于这两种情况下的系统提示词，请参阅[已恢复对话中的系统提示词标志](https://code.claude.com/docs/zh-CN/cli-reference.md#system-prompt-flags-in-resumed-conversations)。
+您也可以传递内置子代理，例如 `Explore`。
 
 对于插件提供的子代理，您可以只传递 Agent 名称，Claude Code 会自行找到它：
 
@@ -927,7 +927,7 @@ claude --agent my-plugin:security-reviewer
 
 如果插件将 Agent 放在其 `agents/` 目录的子文件夹中，请在作用域名称中包含该子文件夹，例如 `claude --agent my-plugin:review:security`。
 
-要使其成为项目中每个会话的默认值，请在 `.claude/settings.json` 中设置 `agent`：
+要将某个子代理设为项目中会话的默认值，请在 `.claude/settings.json` 中设置 `agent`：
 
 ```json theme={null}
 {
@@ -1005,7 +1005,7 @@ Claude Code 会以两种方式之一从输入框下方的子代理面板中清�
 因 API 错误（例如用量限制或反复出现的服务器错误）而结束运行的子代理会将该失败报告给 Claude。Claude 收到的内容取决于子代理的运行位置：
 
 * **前台**：如果速率限制、过载或服务器错误截断了已经产生文本输出的子代理，Agent 工具会返回该部分输出，并附注说明子代理被截断、未完成其任务。未产生任何输出、或输出仅包含工具调用的子代理会以 [`Agent terminated early due to an API error`](https://code.claude.com/docs/zh-CN/errors#agent-terminated-early-due-to-an-api-error) 失败，后跟错误详情。
-* **后台**：子代理会被标记为失败，Claude 在其结束时收到的消息会指明该 API 错误，并包含子代理的最后输出，因此部分工作不会丢失。
+* **后台**：子代理会被标记为失败，Claude 在其结束时收到的消息会指明该 API 错误，并包含子代理的最后输出。
 
 如果子代理的报告以下面这一行开头，说明该子代理是在备用模型上完成的：
 
@@ -1172,7 +1172,7 @@ Continue that code review and now analyze the authorization logic
 
 当 Claude 使用 `SendMessage` 工具向已完成的子代理发送消息时，该子代理可以在后台恢复，无需新的 `Agent` 调用。对于 Claude 使用 `TaskStop` 工具停止的子代理，在其被停止的运行退出后同样适用。恢复后的运行会保留[子代理首次运行时的工具集](#run-subagents-in-foreground-or-background)，并且可以继续读取[原始运行预热的提示缓存](https://code.claude.com/docs/zh-CN/prompt-caching.md#subagents-and-the-cache)。
 
-拥有 `SendMessage` 工具的子代理也可以发送这种消息。在交互式会话中，被恢复的 Agent 随后会向恢复它的那个子代理汇报，而不是向您的主对话汇报。该子代理会等待结果后再完成自己的工作。当子代理向它所汇报的 Agent（例如其自身的启动者）发送消息时，Claude Code 会恢复该 Agent，且不会重定向其结果。
+拥有 `SendMessage` 工具的子代理也可以发送这种消息。在交互式终端会话中，被恢复的 Agent 随后会向恢复它的那个子代理汇报。该子代理会等待结果后再完成自己的工作。当子代理向它所汇报的 Agent（例如其自身的启动者）发送消息时，Claude Code 会恢复该 Agent，且不会重定向其结果。
 
 由您亲自停止的子代理（通过在 `/tasks` 中按 `x` 或发出 SDK `stop_task` 请求）不会自动恢复。如果 Claude 向它发送消息，该消息会被拒绝，并告知 Claude 该 Agent 已被取消。
 
@@ -1182,7 +1182,9 @@ Continue that code review and now analyze the authorization logic
 
 `SendMessage` 会检查某个名称是否仍指向对话中先前通过该名称联系到的同一个 Agent。如果该名称已被较新的 Agent 占用（例如重新生成的后台 Agent 复用了该名称），Claude Code 会拒绝发送，而不是将消息送达错误的 Agent，并且错误会报告该名称现在指向哪个 Agent，以便 Claude 重新指定目标。要在较早的 Agent 仍在运行时联系它，Claude 会使用生成该 Agent 时收到的 Agent ID 来寻址。此检查仅限于当前对话，并会在 `/clear` 时重置。
 
-子代理会将来自启动它的 Agent 的消息视为正常的任务指示，包括任务进行中的方向修正，并在其自身的权限设置范围内执行。无论消息由谁发送，以下两项限制始终有效：任何 Agent 发来的消息都不算作您对待处理权限提示的批准；任何 Agent 消息都无法更改子代理的权限设置、`CLAUDE.md` 或配置。只有权限系统或您本人的消息才能给予批准。
+> [!NOTE]
+>
+> 子代理会将来自启动它的 Agent 的消息视为正常的任务指示，包括任务进行中的方向修正，并在其自身的权限设置范围内执行。来自 Agent 的消息不算作您对待处理权限提示的批准。
 
 如果您想明确引用某个子代理，也可以向 Claude 询问其 Agent ID，或在 `~/.claude/projects/{project}/{sessionId}/subagents/` 下的会话记录文件中查找 ID。每份会话记录存储为 `agent-{agentId}.jsonl`。
 
